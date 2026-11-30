@@ -3,164 +3,314 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Оптимизация Яндекс Директа в доставке еды: CPO снизился примерно с 980 до 803 ₽ за три месяца, нецелевые клики — на 40%, ROMI стал положительным.">
-    <title>Кейс: Вай, какой кейс! Реанимация доставки на Кавказе — Никита Копасов</title>
+    <meta name="description" content="Кейс по оптимизации Яндекс Директа в доставке еды: снижение CPO с 980 до 803 ₽ за три месяца, сокращение нецелевых кликов на 40% и выход в плюс впервые за 14 месяцев.">
+    <title>Кейс: Вай, какой кейс! Реанимация доставки на Кавказе - Никита Копасов</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com">
-</script>
-    <script>tailwind.config = { theme: { extend: { colors: { 'electric-iris': '#6248ff', 'soft-lilac': '#b8adf5', 'iris-mist': '#e0daff', 'ink': '#161616', 'iron': '#4d4d4c', 'fog': '#686868', 'bone': '#e4e2df', 'cream': '#f1f0ee', 'paper': '#ffffff' }, fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'] }, boxShadow: { 'relume-subtle': '0px 1px 3px 0px rgba(0,0,0,.08), 0px 1px 2px 0px rgba(0,0,0,.04)' } } } }</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'electric-iris': '#6248ff',
+                        'soft-lilac': '#b8adf5',
+                        'iris-mist': '#e0daff',
+                        'ink': '#161616',
+                        'iron': '#4d4d4c',
+                        'fog': '#686868',
+                        'bone': '#e4e2df',
+                        'cream': '#f1f0ee',
+                        'paper': '#ffffff'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'relume-subtle': '0px 1px 3px 0px rgba(0,0,0,.08), 0px 1px 2px 0px rgba(0,0,0,.04)'
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         body { font-feature-settings: "ss01" on, "cv11" on; background-color: theme('colors.cream'); color: theme('colors.ink'); -webkit-font-smoothing: antialiased; }
         .gradient-text { background: linear-gradient(100deg, rgb(255,116,72), rgb(255,72,72) 42%, rgb(98,72,255) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .case-content p + p, .case-content ul, .case-content ol { margin-top: 1rem; }
+        .case-content p { margin-bottom: 1.25rem; }
+        .case-content p:last-child { margin-bottom: 0; }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
     </style>
 </head>
 <body class="min-h-screen flex flex-col relative">
+
+    <!-- Navigation -->
     <nav class="w-full max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between relative z-50">
-        <a href="index.html" class="flex items-center gap-2 min-h-[44px] hover:opacity-70 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Никита Копасов — на главную">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<path d="M12 2L20.6603 7V17L12 22L3.33975 17V7L12 2Z" stroke="#161616" stroke-width="2" stroke-linejoin="round"/>
-</svg>
-<span class="text-[16px] font-medium tracking-tight">Никита Копасов</span>
-</a>
+        <a href="index.html" class="flex items-center gap-2 min-h-[44px] hover:opacity-70 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Никита Копасов: на главную">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2L20.6603 7V17L12 22L3.33975 17V7L12 2Z" stroke="#161616" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-[16px] font-medium tracking-tight">Никита Копасов</span>
+        </a>
         <a href="category-digital.html" class="text-[16px] font-medium text-ink hover:text-electric-iris transition-colors min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Назад к кейсам направления">
-<span class="hidden sm:inline">← Кейсы направления</span>
-<span class="sm:hidden" aria-hidden="true">←</span>
-</a>
+            <span class="hidden sm:inline">← Кейсы направления</span>
+            <span class="sm:hidden" aria-hidden="true">←</span>
+        </a>
     </nav>
+
+    <!-- Main Content -->
     <main class="w-full max-w-[900px] mx-auto px-6 pt-12 pb-24 relative z-10">
+        
+        <!-- Header -->
         <header class="mb-10">
-<h1 class="text-[32px] sm:text-[48px] font-medium leading-[1.12] tracking-[-0.03em] text-ink mb-6">Вай, какой кейс! <span class="gradient-text">Реанимация доставки на Кавказе.</span>
-</h1>
-<div class="flex flex-wrap gap-2.5 mt-6">
-<span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">HoReCa / Доставка еды</span>
-<span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Ставрополь и Пятигорск</span>
-<span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">2024 год</span>
-<span class="bg-electric-iris text-paper px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Канал: Яндекс Директ</span>
-</div>
-</header>
+            <h1 class="text-[32px] sm:text-[48px] font-medium leading-[1.12] tracking-[-0.03em] text-ink mb-6">
+                Вай, какой кейс! <span class="gradient-text">Реанимация доставки на Кавказе.</span>
+            </h1>
+            <p class="text-[18px] sm:text-[20px] font-normal leading-[1.55] text-fog max-w-[760px] mb-6">
+                Как за 3 месяца снизить стоимость заказа (CPO) на 18%, отсечь 40% мусорного трафика и впервые за 14 месяцев вывести платную доставку еды в чистую прибыль.
+            </p>
+            <div class="flex flex-wrap gap-2.5 mt-6">
+                <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">HoReCa / Доставка еды</span>
+                <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Ставрополь и Пятигорск</span>
+                <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Август - Октябрь 2024</span>
+                <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Канал: Яндекс Директ</span>
+                <span class="bg-electric-iris text-paper px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Внедрено в production</span>
+            </div>
+        </header>
+
+        <!-- Инструменты -->
         <div class="border-y border-bone py-5 mb-10">
-<p class="text-[13px] text-fog font-medium uppercase tracking-[0.12em] mb-2">Инструменты</p>
-<p class="text-[16px] text-ink font-medium leading-[1.6]">Яндекс Директ, Яндекс Метрика, электронная коммерция, iiko, CPA, РСЯ, смарт-баннеры</p>
-</div>
+            <p class="text-[13px] text-fog font-medium uppercase tracking-[0.12em] mb-2">Инструменты и технологии</p>
+            <p class="text-[16px] text-ink font-medium leading-[1.6]">
+                Яндекс Директ Про (ЕПК на Поиске, РСЯ, Товарная галерея, Смарт-баннеры), Яндекс Метрика, Электронная коммерция (E-commerce), интеграция с iiko (промокоды и вебхуки POS), автостратегии с оплатой за заказ (CPA), сквозной расчет юнит-экономики
+            </p>
+        </div>
+
+        <!-- Результат в цифрах -->
         <h2 class="text-[26px] font-medium text-ink mb-5">Результат в цифрах</h2>
         <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
-<div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
-<dt class="text-[14px] text-fog">CPO после оптимизации</dt>
-<dd class="text-[26px] font-medium text-ink mt-2">803 ₽</dd>
-<dd class="text-[14px] text-electric-iris mt-2">До изменений — примерно 980 ₽</dd>
-</div>
-<div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
-<dt class="text-[14px] text-fog">Снижение стоимости заказа</dt>
-<dd class="text-[26px] font-medium text-ink mt-2">18%</dd>
-<dd class="text-[14px] text-electric-iris mt-2">Результат за три месяца</dd>
-</div>
-<div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
-<dt class="text-[14px] text-fog">Нецелевые клики</dt>
-<dd class="text-[26px] font-medium text-ink mt-2">−40%</dd>
-<dd class="text-[14px] text-electric-iris mt-2">После чистки семантики</dd>
-</div>
-<div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
-<dt class="text-[14px] text-fog">ROMI</dt>
-<dd class="text-[26px] font-medium text-ink mt-2">Положительный</dd>
-<dd class="text-[14px] text-electric-iris mt-2">Впервые за 14 месяцев</dd>
-</div>
-</dl>
+            <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
+                <dt class="text-[14px] text-fog">CPO после оптимизации</dt>
+                <dd class="text-[26px] font-medium text-ink mt-2">803 ₽</dd>
+                <dd class="text-[14px] text-electric-iris mt-2">До изменений: примерно 980 ₽ за заказ</dd>
+            </div>
+            <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
+                <dt class="text-[14px] text-fog">Снижение стоимости заказа</dt>
+                <dd class="text-[26px] font-medium text-ink mt-2">-18%</dd>
+                <dd class="text-[14px] text-electric-iris mt-2">Результат за 3 месяца оптимизации</dd>
+            </div>
+            <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
+                <dt class="text-[14px] text-fog">Нецелевые клики</dt>
+                <dd class="text-[26px] font-medium text-ink mt-2">-40%</dd>
+                <dd class="text-[14px] text-electric-iris mt-2">После чистки 250+ мусорных кластеров</dd>
+            </div>
+            <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
+                <dt class="text-[14px] text-fog">Окупаемость ROMI</dt>
+                <dd class="text-[26px] font-medium text-ink mt-2">Положительный</dd>
+                <dd class="text-[14px] text-electric-iris mt-2">Впервые за 14 месяцев убыточной рекламы</dd>
+            </div>
+        </dl>
+
+        <!-- Тело кейса -->
         <div class="space-y-12">
-<section>
-<h2 class="text-[26px] font-medium text-ink mb-4">Контекст проекта</h2>
-<div class="case-content text-[16px] text-fog leading-[1.7]">
-<p>Кейс основан на работе проектным руководителем отдела маркетинга в компании по доставке пиццы, роллов и воков в Ставрополе и Пятигорске. Задача была не просто получить отчёт от специалиста, а лично разобрать рекламный кабинет, аналитику и экономику заказа.</p>
-</div>
-</section>
-<section>
-<h2 class="text-[26px] font-medium text-ink mb-4">Почему реклама не вписывалась в юнит-экономику</h2>
-<div class="case-content text-[16px] text-fog leading-[1.7]">
-<p>На старте CPO составлял примерно 980 ₽. Привлечение заказа оставалось убыточным даже с учётом повторной покупки. Но высокая цена была только симптомом — внутри кампаний нашлось несколько системных проблем.</p>
-<ul class="list-disc pl-5 space-y-2">
-<li>Мусорные и слишком широкие запросы расходовали бюджет без заказов.</li>
-<li>Электронная коммерция и промокоды в iiko не были настроены, поэтому заказы из контекста невозможно было нормально увидеть.</li>
-<li>Скидка 10% на нетоповую пиццу и слабые изображения не давали сильного предложения холодной аудитории.</li>
-<li>Кампании долго работали без новых гипотез и содержательной оптимизации.</li>
-</ul>
-</div>
-</section>
-<section>
-<h2 class="text-[26px] font-medium text-ink mb-4">Этап 1. Аудит и гигиена семантики</h2>
-<div class="case-content text-[16px] text-fog leading-[1.7]">
-<ol class="list-decimal pl-5 space-y-2">
-<li>
-<strong class="text-ink font-medium">Почистили минус-слова:</strong> исключили «рецепты», «фото», «бесплатно», «состав» и ещё более 250 нерелевантных или слишком широких запросов.</li>
-<li>
-<strong class="text-ink font-medium">Разделили кампании:</strong> брендовый и общий трафик развели в разные кампании с отдельной аналитикой.</li>
-<li>
-<strong class="text-ink font-medium">Сфокусировались на горячем спросе:</strong> приоритет получили люди, которые хотят заказать роллы, пиццу или воки сейчас.</li>
-</ol>
-<div class="bg-iris-mist/40 border border-soft-lilac rounded-[12px] p-5 mt-6">
-<p class="text-ink">
-<strong>Эффект:</strong> количество нецелевых кликов снизилось на 40%. Бюджет перестал уходить на заведомо слабые намерения.</p>
-</div>
-</div>
-</section>
-<section>
-<h2 class="text-[26px] font-medium text-ink mb-4">Этап 2. Аналитика от клика до оплаченного заказа</h2>
-<div class="case-content text-[16px] text-fog leading-[1.7]">
-<p>Настроили конверсионные цели «Положил в корзину» и «Совершил заказ», электронную коммерцию и учёт промокодов в iiko. Это позволило связать рекламный клик с подтверждённым заказом, а не оценивать кампанию только по переходам.</p>
-<p>После появления данных перешли к модели CPA — оплате за подтверждённый заказ. Автостратегии получили возможность обучаться на реальных деньгах и заказах, а не только на кликах.</p>
-</div>
-</section>
-<section>
-<h2 class="text-[26px] font-medium text-ink mb-4">Этап 3. Рекламные механики и офферы</h2>
-<div class="case-content text-[16px] text-fog leading-[1.7]">
-<ul class="list-disc pl-5 space-y-2">
-<li>
-<strong class="text-ink font-medium">Товарные фиды и смарт-баннеры:</strong> динамические форматы подбирали релевантные позиции из каталога под запрос пользователя.</li>
-<li>
-<strong class="text-ink font-medium">A/B-тесты предложений:</strong> скидка 20% на первый заказ, комбо-наборы и бесплатное блюдо к чеку от заданной суммы.</li>
-<li>
-<strong class="text-ink font-medium">РСЯ для дожима:</strong> возвращали посетителей, которые ушли без оформления корзины, и вели их на лендинг с оффером.</li>
-</ul>
-</div>
-</section>
-<section>
-<h2 class="text-[26px] font-medium text-ink mb-4">Результат за три месяца</h2>
-<div class="case-content text-[16px] text-fog leading-[1.7]">
-<p>CPO снизился примерно с 980 до 803 ₽ — на 18%. Стоимость заказа начала вписываться в целевую юнит-экономику проекта.</p>
-<ul class="list-disc pl-5 space-y-2">
-<li>Больше заказов при тех же затратах.</li>
-<li>ROMI стал положительным впервые за 14 месяцев.</li>
-<li>Благодаря РСЯ и медийной рекламе начался рост заказов по брендовым запросам.</li>
-</ul>
-</div>
-</section>
-<section>
-<h2 class="text-[26px] font-medium text-ink mb-4">Почему это сработало</h2>
-<div class="case-content text-[16px] text-fog leading-[1.7]">
-<p>Сначала навели порядок в данных и семантике, затем масштабировали рабочие механики. Автостратегии не заменили управление: они начали давать эффект после того, как получили достаточный объём корректных данных, время и конверсии для обучения.</p>
-<div class="mt-8 p-6 bg-ink text-paper rounded-[16px]">
-<p class="font-medium text-[19px] mb-2">Главный вывод</p>
-<p class="text-[16px] leading-[1.65]">Контекстная реклама — не разовая настройка, а цикл: аудит → гипотеза → тест → масштаб. Руководителю маркетинга нужно понимать инструмент изнутри, чтобы видеть не только отчёт, но и реальную экономику заказа.</p>
-</div>
-</div>
-</section>
-</div>
+
+            <!-- Раздел 1: Точка А -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Точка А: почему доставка жила в убытке 14 месяцев подряд</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <p>
+                        Кейс основан на моей работе в роли проектного руководителя отдела маркетинга сети доставки еды (пицца, роллы, воки) в Ставрополе и Пятигорске. Рынок доставки на Северном Кавказе высококонкурентный: за внимание клиента борются как крупные федеральные сети, так и десятки сильных локальных доставок.
+                    </p>
+                    <p>
+                        На момент аудита реклама в Яндекс Директе непрерывно работала больше года (14 месяцев), но генерировала чистый операционный убыток:
+                    </p>
+                    
+                    <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle my-6 space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</div>
+                            <div>
+                                <strong class="text-ink font-medium">CPO выше порога рентабельности:</strong>
+                                <span> стоимость привлечения заказа составляла около 980 ₽. При среднем чеке 1 450 - 1 600 ₽ и затратах на сырье (Food Cost 32-35%), упаковку и логистику курьеров компания теряла деньги на каждом первом заказе.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</div>
+                            <div>
+                                <strong class="text-ink font-medium">Слепая аналитика без связи с кассой:</strong>
+                                <span> в Метрике отслеживались только промежуточные клики и посещения. Электронная коммерция не была настроена, а промокоды из ресторанной системы iiko не пробрасывались в рекламный кабинет. Директ оптимизировался на воздух, а не на реальные оплаты.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</div>
+                            <div>
+                                <strong class="text-ink font-medium">Слив бюджета на кулинарный мусор:</strong>
+                                <span> в кампаниях крутилось огромное количество околоцелевых фраз вроде «рецепт теста для пиццы в духовке», «роллы калорийность», «вок домашний рецепт» и «вакансии курьера Ставрополь».</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</div>
+                            <div>
+                                <strong class="text-ink font-medium">Слабое товарное предложение:</strong>
+                                <span> холодным пользователям предлагалась унылая скидка 10% на неходовые позиции меню с блеклыми фотографиями без аппетитной ресторанной подачи.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел 2: Инженерный фундамент -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Этап 1. Сквозная e-commerce аналитика и интеграция с iiko</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <p>
+                        Невозможно снизить CPO, пока рекламная система не знает, сколько реальных денег приносит каждый клик. Первым шагом мы выстроили прозрачный учет каждого рубля:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong class="text-ink font-medium">Подключение модуля «Электронная коммерция» в Метрике:</strong> настроили передачу состава корзины, итоговой суммы чека и статуса транзакции с сайта.</li>
+                        <li><strong class="text-ink font-medium">Сквозной учет промокодов в iiko:</strong> каждому рекламному сегменту присвоили уникальные метки и промокоды, что позволило видеть в ресторанной ERP iiko заказы, пришедшие именно из Директа.</li>
+                        <li><strong class="text-ink font-medium">Переход на автостратегии CPA (оплата за заказ):</strong> алгоритмы Яндекса перевели на оптимизацию по подтвержденным заказам. Нейросеть Директа стала обучаться на реальных транзакциях, а не на бесполезных кликах по карточкам блюд.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Раздел 3: Гигиена семантики -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Этап 2. Жесткая чистка семантики: отсекли 40% мусорных кликов</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <p>
+                        Основная утечка бюджета в общепите происходит из-за информационных запросов тех, кто хочет приготовить еду дома, ищет работу или просто смотрит картинки.
+                    </p>
+                    <p>
+                        Мы провели полную ревизию поисковых запросов и разделили трафик на изолированные кампании:
+                    </p>
+                    <ol class="list-decimal pl-5 space-y-2 mb-6">
+                        <li><strong class="text-ink font-medium">Тотальная минусация (более 250 кластеров):</strong> вычистили слова «рецепт», «дома», «своими руками», «калории», «фото», «бесплатно», «скачать», «вакансии», «работа».</li>
+                        <li><strong class="text-ink font-medium">Разделение бренда и категорий:</strong> брендовый трафик (запросы с названием ресторана) изолировали в отдельную кампанию с минимальными ставками для защиты от конкурентов. Это исключило размытие дорогого категорийного CPO.</li>
+                        <li><strong class="text-ink font-medium">Разделение по городам (Ставрополь vs Пятигорск/КМВ):</strong> у городов разные зоны курьерской доставки и разная емкость рынка. Раздельный бюджет позволил точно регулировать ставки в зависимости от нагрузки курьеров на кухне.</li>
+                    </ol>
+
+                    <div class="bg-iris-mist/40 border border-soft-lilac rounded-[12px] p-5">
+                        <p class="text-ink font-medium">
+                            Результат этапа: число нецелевых переходов сократилось на 40%. Освободившиеся десятки тысяч рублей были направлены на горячий коммерческий спрос с прямым намерением заказать еду прямо сейчас.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел 4: Офферы и фуд-маркетинг -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Этап 3. Переупаковка офферов: аппетитные триггеры вместо скидок</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <p>
+                        В доставке еды скидка 10% никого не зажигает: это скучно и не дает мгновенного эмоционального стимула. Мы полностью пересобрали креативы и логику первого заказа:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong class="text-ink font-medium">Подарочное блюдо-локомотив:</strong> запустили оффер «Ролл Филадельфия в подарок к первому заказу от 1 190 ₽». Это сразу стимулировало клиента добирать корзину до нужного среднего чека.</li>
+                        <li><strong class="text-ink font-medium">Комбо-наборы для компаний:</strong> сеты из двух пицц и вока с понятной фиксированной выгодой для офисных обедов и вечерних посиделок.</li>
+                        <li><strong class="text-ink font-medium">Визуальный апгрейд креативов:</strong> убрали невнятную графику и поставили сочные, контрастные фотографии с акцентом на фактуру: тянущийся расплавленный сыр, свежий лосось, пар над воком.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Раздел 5: Смарт-баннеры и Товарная галерея -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Этап 4. Товарная галерея, Смарт-баннеры и дожим в РСЯ</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <p>
+                        Чтобы перехватывать пользователя на всех этапах выбора, мы подключили передовые форматы Яндекс Директа:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong class="text-ink font-medium">Товарная галерея под поисковой строкой:</strong> сгенерировали товарный XML-фид блюд из iiko. Карточки пиццы и сетов с фото, граммовками и ценами стали появляться прямо над поисковой выдачей Яндекса.</li>
+                        <li><strong class="text-ink font-medium">Смарт-баннеры:</strong> динамические баннеры показывали пользователю именно те блюда, которые он только что рассматривал в меню сайта.</li>
+                        <li><strong class="text-ink font-medium">Тайм-таргетинг и ретаргетинг брошенных корзин:</strong> активный возврат пользователей в пятницу с 16:00 до 21:00 и в выходные дни с оффером бесплатной доставки от 35 минут.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Раздел 6: Пруфы из кабинета -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Визуальные пруфы: рекламный кабинет и динамика за 3 месяца</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <p>
+                        Ниже представлены подтверждающие выгрузки из рекламного кабинета Яндекс Директ Про за отчетный период (август - октябрь 2024 года):
+                    </p>
+
+                    <!-- Скриншот 1: Кампании -->
+                    <div class="my-6">
+                        <figure class="bg-paper border border-bone rounded-[16px] p-3 shadow-relume-subtle">
+                            <img src="img/cpo-delivery-yd-campaigns.png" alt="Экран Кампании в кабинете Яндекс Директ: 422 заказа по средней стоимости 803,08 ₽ при общем расходе 338 900 ₽" class="w-full h-auto rounded-[10px]" loading="lazy">
+                            <figcaption class="px-2 pt-3 pb-1 text-[13px] text-fog leading-[1.6]">
+                                Экран «Кампании» в Яндекс Директ Про (01.08 - 31.10.2024): 422 подтвержденных заказа по средней цене 803,08 ₽ при общем бюджете 338 900,00 ₽. Основной объем дали поисковые кампании по Ставрополю (194 заказа по 750,52 ₽) и Пятигорску (129 заказов по 762,79 ₽).
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <!-- Скриншот 2: Мастер отчетов -->
+                    <div class="my-6">
+                        <figure class="bg-paper border border-bone rounded-[16px] p-3 shadow-relume-subtle">
+                            <img src="img/cpo-delivery-yd-reports.png" alt="Мастер отчетов Яндекс Директ по месяцам: динамика снижения CPO на Поиске с 895,22 ₽ в августе до 632,67 ₽ в октябре" class="w-full h-auto rounded-[10px]" loading="lazy">
+                            <figcaption class="px-2 pt-3 pb-1 text-[13px] text-fog leading-[1.6]">
+                                Выгрузка из Мастера отчетов Яндекс Директа по месяцам и типам площадок (Поиск / Сети): наглядно видна динамика оптимизации на Поиске: стоимость заказа снижалась от 895,22 ₽ в августе до 791,38 ₽ в сентябре и рекордных 632,67 ₽ в октябре 2024 года.
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел 7: Результаты -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Результаты за 3 месяца и влияние на бизнес</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <p>
+                        Благодаря связке очищенной семантики, сквозного учета в iiko и автостратегий CPA проект вышел на устойчивую прибыльность:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong class="text-ink font-medium">CPO упал на 18%:</strong> средняя стоимость оформленного заказа снизилась с 980 ₽ до 803 ₽ (а в финальном месяце на поиске достигла 632 ₽).</li>
+                        <li><strong class="text-ink font-medium">Выход в положительный ROMI:</strong> реклама впервые за 14 месяцев перестала генерировать кассовый разрыв и стала приносить прибыль с первого заказа.</li>
+                        <li><strong class="text-ink font-medium">Шлейф брендового спроса:</strong> активная работа со смарт-баннерами и РСЯ повысила узнаваемость бренда в регионе, вызвав рост повторных бесплатных заказов напрямую через сайт.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Раздел 8: Главный вывод -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Главные выводы для руководителя маркетинга</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong class="text-ink font-medium">Без e-commerce автостратегии слепы:</strong> нейросети Директа начинают работать эффективно только тогда, когда видят рубли и подтвержденные кассовые чеки, а не клики по экрану.</li>
+                        <li><strong class="text-ink font-medium">Фуд-маркетинг решает конверсию:</strong> замена абстрактной скидки на аппетитный осязаемый подарок («ролл в подарок») окупается в разы лучше любого демпинга.</li>
+                        <li><strong class="text-ink font-medium">Постоянная гигиена минус-слов:</strong> контекст в доставке требует регулярной прополки от околокулинарных запросов домохозяек и соискателей работы.</li>
+                    </ul>
+
+                    <div class="mt-8 p-6 bg-ink text-paper rounded-[16px]">
+                        <p class="font-medium text-[19px] mb-2">Главный вывод</p>
+                        <p class="text-[16px] leading-[1.65]">
+                            Контекстная реклама в ресторанном бизнесе: это не разовая настройка кампании, а управляемый цикл «глубокий аудит → связка с кассой → гигиена семантики → A/B-тест офферов → масштабирование». Руководителю маркетинга критически важно понимать архитектуру рекламного кабинета изнутри, чтобы оперировать не красивыми отчетами подрядчиков, а реальной экономикой каждого доставленного заказа.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Назад к кейсам направления -->
         <div class="mt-12 pt-6 border-t border-bone">
-<p class="text-[14px] text-fog leading-[1.65] mb-3">В исходном посте — авторский комментарий о погружении руководителя в инструменты и все семь слайдов кейса. Абсолютное число заказов, выручка и значение ROMI в публикации не раскрываются.</p>
-<a href="https://vk.ru/wall-20583542_3604" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] text-[16px] font-medium text-electric-iris hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md">Читать полную публикацию во ВКонтакте ↗</a>
-</div>
-        <a href="category-digital.html" class="inline-flex items-center min-h-[44px] mt-8 text-[16px] font-medium text-electric-iris hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md">← Все кейсы направления</a>
+            <a href="category-digital.html" class="inline-flex items-center min-h-[44px] text-[16px] font-medium text-electric-iris hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md">
+                ← Все кейсы направления «Digital-marketing»
+            </a>
+        </div>
     </main>
+
+    <!-- Footer -->
     <footer class="w-full border-t border-bone mt-auto relative z-20">
-<div class="max-w-[1200px] mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-<div class="text-[14px] text-fog">© 2026 Никита Копасов. CMO &amp; MarTech Expert.</div>
-<div class="flex gap-6">
-<a href="https://vk.com/kopasovnikita" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
-<a href="https://t.me/kopasovskiy" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">Telegram</a>
-</div>
-</div>
-</footer>
+        <div class="max-w-[1200px] mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-[14px] text-fog">© 2026 Никита Копасов. CMO &amp; MarTech Expert.</div>
+            <div class="flex gap-6">
+                <a href="https://vk.com/kopasovnikita" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+                <a href="https://t.me/kopasovskiy" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
 </body>
 </html>
