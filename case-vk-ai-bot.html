@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Кейс: Внедрение AI-агента для комьюнити-менеджмента и продаж во ВКонтакте. Автономный консультант на Python, VK API и Gemini с живым каталогом 5kwt.ru.">
+    <title>Кейс: Внедрение AI-агента для комьюнити-менеджмента и продаж во ВКонтакте - Никита Копасов</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'electric-iris': '#6248ff',
+                        'soft-lilac': '#b8adf5',
+                        'iris-mist': '#e0daff',
+                        'ink': '#161616',
+                        'iron': '#4d4d4c',
+                        'fog': '#686868',
+                        'bone': '#e4e2df',
+                        'cream': '#f1f0ee',
+                        'paper': '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'relume-subtle': '0px 1px 3px 0px rgba(0,0,0,.08), 0px 1px 2px 0px rgba(0,0,0,.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-feature-settings: "ss01" on, "cv11" on; background-color: theme('colors.cream'); color: theme('colors.ink'); -webkit-font-smoothing: antialiased; }
+        .gradient-text { background: linear-gradient(100deg, rgb(255,116,72), rgb(255,72,72) 42%, rgb(98,72,255) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        .case-content p { margin-bottom: 1.25rem; }
+        .case-content p:last-child { margin-bottom: 0; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- Navigation -->
+    <nav class="w-full max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between relative z-50">
+        <a href="index.html" class="flex items-center gap-2 min-h-[44px] hover:opacity-70 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Никита Копасов: на главную">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2L20.6603 7V17L12 22L3.33975 17V7L12 2Z" stroke="#161616" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-[16px] font-medium tracking-tight">Никита Копасов</span>
+        </a>
+        <a href="category-ai.html" class="text-[16px] font-medium text-ink hover:text-electric-iris transition-colors min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Назад к кейсам направления">
+            <span class="hidden sm:inline">← Кейсы направления</span>
+            <span class="sm:hidden" aria-hidden="true">←</span>
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="w-full max-w-[900px] mx-auto px-6 pt-12 pb-24 relative z-10">
+        
+        <!-- Header -->
+        <header class="mb-10">
+            <h1 class="text-[32px] sm:text-[48px] font-medium leading-[1.12] tracking-[-0.03em] text-ink mb-6">
+                Внедрение AI-агента во ВКонтакте: <span class="gradient-text">умный консультант на Gemini с живым каталогом и памятью веток</span>
+            </h1>
+            <p class="text-[18px] sm:text-[20px] font-normal leading-[1.55] text-fog max-w-[760px] mb-6">
+                Автоматизация комьюнити-менеджмента и экспертных консультаций для ритейлера и производителя электротранспорта «5 Киловатт» / «Медведь Электро». Интеграция товарной базы 5kwt.ru, удержание контекста диалога и защита от продуктовых галлюцинаций.
+            </p>
+            <div class="flex flex-wrap gap-2.5 mt-6">
+                <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">E-commerce / Электротранспорт</span>
+                <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">AI / Automation &amp; MarTech</span>
+                <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Роль: MarTech / Performance Lead</span>
+                <span class="bg-electric-iris text-paper px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Внедрено в production</span>
+            </div>
+        </header>
+
+        <!-- Стек и технологии -->
+        <div class="border-y border-bone py-5 mb-10">
+            <p class="text-[13px] text-fog font-medium uppercase tracking-[0.12em] mb-2">Стек и архитектура</p>
+            <p class="text-[16px] text-ink font-medium leading-[1.6]">
+                Python 3.9, VK API (Bot LongPoll, wall.get, reply_to_comment), Google Gemini API (каскад 6 моделей), BeautifulSoup4, RapidFuzz, Flask (keep-alive и мониторинг), Docker, Render, UptimeRobot, XML Sitemap 5kwt.ru
+            </p>
+        </div>
+
+        <!-- Результат в цифрах -->
+        <h2 class="text-[26px] font-medium text-ink mb-5">Результат в цифрах</h2>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+            <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
+                <dt class="text-[14px] text-fog">Покрытие комментариев</dt>
+                <dd class="text-[26px] font-medium text-ink mt-2">100%</dd>
+                <dd class="text-[14px] text-electric-iris mt-2">Круглосуточный ответ с живой паузой 5-15 секунд</dd>
+            </div>
+            <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
+                <dt class="text-[14px] text-fog">Точность прайса и наличия</dt>
+                <dd class="text-[26px] font-medium text-ink mt-2">0 галлюцинаций</dd>
+                <dd class="text-[14px] text-electric-iris mt-2">Синхронизация с базой 5kwt.ru раз в сутки</dd>
+            </div>
+            <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
+                <dt class="text-[14px] text-fog">Глубина памяти веток</dt>
+                <dd class="text-[26px] font-medium text-ink mt-2">200 диалогов</dd>
+                <dd class="text-[14px] text-electric-iris mt-2">Потокобезопасный LRU-буфер до 12 реплик на ветку</dd>
+            </div>
+            <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
+                <dt class="text-[14px] text-fog">Отказоустойчивость API</dt>
+                <dd class="text-[26px] font-medium text-ink mt-2">6 моделей</dd>
+                <dd class="text-[14px] text-electric-iris mt-2">Автоматический каскадный fallback Gemini</dd>
+            </div>
+        </dl>
+
+        <!-- Тело кейса -->
+        <div class="space-y-12">
+            
+            <!-- Раздел 1: Точка А -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Точка А: почему стандартный чат-бот провалился на сложном продукте</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <p>
+                        Компания «5 Киловатт» производит и продает премиальные электровелосипеды, мотор-колеса и комплекты электрификации под брендами «Медведь» и DengFu. Средний чек техники составляет от 80 000 до 500 000 ₽. В сообществе ВКонтакте регулярно публикуются тест-драйвы, обзоры кастомных сборок и вертикальные VK-клипы.
+                    </p>
+                    <p>
+                        Клиент в этой нише требователен к деталям: он выбирает между редукторным и кареточным мотором, сравнивает энергоемкость батарей (48V vs 60V) и подбирает ход подвески. Первоначальная версия бота, собранная по типовой схеме «один большой системный промпт с зашитыми ценами», в реальных комментариях быстро показала критические сбои:
+                    </p>
+                    
+                    <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle my-6 space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</div>
+                            <div>
+                                <strong class="text-ink font-medium">Прайс-лист устаревал быстрее промпта:</strong>
+                                <span> цены и складские остатки на сайте обновлялись еженедельно. Бот называл старые цены из системной инструкции, дезинформируя покупателей.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</div>
+                            <div>
+                                <strong class="text-ink font-medium">Амнезия в ветках комментариев:</strong>
+                                <span> каждый комментарий обрабатывался изолированно. Если пользователь сначала спрашивал про «Медведь M2», а следующим сообщением уточнял «а сколько стоит у полноприводного?», бот терял контекст и не понимал, о каком байке идет речь.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</div>
+                            <div>
+                                <strong class="text-ink font-medium">Преждевременный увод в личные сообщения:</strong>
+                                <span> вместо того чтобы помочь человеку прямо в ветке и кратко рассказать о комплектациях, бот на любой технический вопрос выдавал шаблонное «Напишите нам в ЛС». Это отпугивало сомневающихся пользователей.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</div>
+                            <div>
+                                <strong class="text-ink font-medium">Слепота к VK-клипам:</strong>
+                                <span> когда пост представлял собой прикрепленный клип без отдельного текста записи, бот видел пустую стену и публиковал странные реплики вроде «Я не понимаю, о каком посте идет речь».</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</div>
+                            <div>
+                                <strong class="text-ink font-medium">Дрейф моделей при ключевых словах:</strong>
+                                <span> фраза «кареточный мотор» могла неожиданно переключить диалог с премиального фэтбайка M2 на компактный складной Fold, просто потому что у Fold тоже упоминался тип мотора.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел 2: Инженерное решение -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Инженерное решение: управляемый контур данных и диалога</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <p>
+                        Главная задача заключалась не в том, чтобы «написать еще более длинный промпт», а в том, чтобы связать генеративную модель с реальной внешней средой: актуальным каталогом интернет-магазина, историей сообщений конкретной ветки и метаданными медиа-вложений.
+                    </p>
+                    <p>
+                        Архитектура сервиса была разделена на независимые модули, объединенные в строгий пайплайн обработки каждого события:
+                    </p>
+
+                    <!-- Схема пайплайна -->
+                    <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle my-6">
+                        <p class="text-[13px] text-fog font-medium uppercase tracking-[0.12em] mb-4">Схема обработки входящего комментария</p>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-[14px]">
+                            <div class="p-3.5 bg-cream rounded-[10px] border border-bone">
+                                <span class="font-semibold text-ink block mb-1">1. Перехват</span>
+                                <span class="text-fog text-[13px]">VK LongPoll ловит событие WALL_REPLY_NEW, фильтрует дубли и свои ответы</span>
+                            </div>
+                            <div class="p-3.5 bg-cream rounded-[10px] border border-bone">
+                                <span class="font-semibold text-ink block mb-1">2. Обогащение</span>
+                                <span class="text-fog text-[13px]">Подтягивание истории ветки, текста клипа и карточек из 5kwt.ru</span>
+                            </div>
+                            <div class="p-3.5 bg-cream rounded-[10px] border border-bone">
+                                <span class="font-semibold text-ink block mb-1">3. Синтез</span>
+                                <span class="text-fog text-[13px]">Каскад Gemini генерирует точный ответ строго по фактам из JSON</span>
+                            </div>
+                            <div class="p-3.5 bg-cream rounded-[10px] border border-bone">
+                                <span class="font-semibold text-ink block mb-1">4. Публикация</span>
+                                <span class="text-fog text-[13px]">Случайная задержка 5-15 сек, сохранение ответа в память ветки</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="text-[20px] font-medium text-ink mt-8 mb-3">1. Автономный товарный синхронизатор (catalog.py)</h3>
+                    <p>
+                        Вместо ручного обновления цен в коде был реализован фоновый процесс полной синхронизации товарной матрицы. Бот обращается к <code class="text-electric-iris bg-iris-mist/30 px-1.5 py-0.5 rounded text-[14px]">https://5kwt.ru/sitemap.xml</code>, находит ссылки на товары, парсит HTML-структуру страниц и извлекает точные артикулы, цены со скидками, статусы наличия и характеристики.
+                    </p>
+                    <p>
+                        Для надежности в продакшене были заложены защитные механизмы:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong class="text-ink font-medium">Атомарная запись:</strong> данные сохраняются во временный файл и подменяют рабочий <code class="text-[14px]">data/catalog.json</code> только после успешного завершения парсинга.</li>
+                        <li><strong class="text-ink font-medium">Порог валидности:</strong> если сайт вернул ошибку, заблокировал запросы или спарсилось менее 70% страниц, старая рабочая база не затирается.</li>
+                        <li><strong class="text-ink font-medium">Фильтрация скрытых позиций:</strong> товары со служебным атрибутом «Не отображать на сайте» автоматически исключаются из выдачи.</li>
+                        <li><strong class="text-ink font-medium">Эндпоинт мониторинга:</strong> статус синхронизации и число актуальных товаров доступны через веб-роут <code class="text-[14px]">/catalog-status</code>.</li>
+                    </ul>
+
+                    <h3 class="text-[20px] font-medium text-ink mt-8 mb-3">2. Контекстный поиск и инъекция карточек (RapidFuzz)</h3>
+                    <p>
+                        Передавать в нейросеть весь каталог (сотни позиций) технически нецелесообразно: это перегружает контекстное окно, увеличивает задержку и повышает риск галлюцинаций.
+                    </p>
+                    <p>
+                        Модуль поиска анализирует текст комментария, предыдущие реплики ветки и контекст самого поста. С помощью взвешенного сопоставления токенов через библиотеку <code class="text-electric-iris bg-iris-mist/30 px-1.5 py-0.5 rounded text-[14px]">RapidFuzz</code> алгоритм выбирает <strong>от 1 до 3 наиболее подходящих карточек</strong> и формирует компактный JSON. В системной инструкции прописан строгий запрет: если товарного объекта нет в прикрепленном блоке, называть цену или комплектацию из памяти модели запрещено.
+                    </p>
+
+                    <h3 class="text-[20px] font-medium text-ink mt-8 mb-3">3. Потокобезопасная память веток комментариев (conversation.py)</h3>
+                    <p>
+                        Во ВКонтакте обсуждение под постом делится на изолированные ветки благодаря полю <code class="text-[14px]">reply_to_comment</code>. Бот получил собственный менеджер памяти:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li>Каждая ветка отслеживается независимо: до 200 одновременных диалогов с ограничением в 12 последних сообщений на ветку (вытеснение по алгоритму LRU).</li>
+                        <li>В модель уходят последние 8 реплик диалога, что позволяет боту помнить, какую комплектацию пользователь обсуждал шаг назад.</li>
+                        <li>Доступ к памяти защищен через <code class="text-[14px]">threading.RLock</code>, предотвращая состояние гонки при одновременных комментариях под вирусными записями.</li>
+                    </ul>
+
+                    <h3 class="text-[20px] font-medium text-ink mt-8 mb-3">4. Чтение описаний VK-клипов без дорогого OCR</h3>
+                    <p>
+                        Частая специфика контента в ВК: видеоролик или клип публикуется без сопроводительного текста в теле поста, а вся суть (название байка и ключевые преимущества) зашита в метаданные видео.
+                    </p>
+                    <p>
+                        Вместо тяжелого распознавания кадров через компьютерное зрение была реализована нативная связка с VK API: функция <code class="text-[14px]">extract_post_text</code> анализирует массив вложений <code class="text-[14px]">attachments.video.description</code>, а также цепочку репостов <code class="text-[14px]">copy_history</code>. Бот моментально видит предмет обсуждения, даже если пост визуально пустой.
+                    </p>
+
+                    <h3 class="text-[20px] font-medium text-ink mt-8 mb-3">5. Защита модельного ряда: синонимы и блокировка линейки M2</h3>
+                    <p>
+                        Флагманская линейка «Медведь M2» выпускается в нескольких модификациях: M2 PRO (задний привод), M2 DUAL (полный привод с двумя моторами) и M2 ULTRA (тяговитый кареточный мотор Bafang). Пользователи в комментариях пишут названия как угодно: «Медведь 2.0», «2 0», «М2» кириллицей или «M2» латиницей.
+                    </p>
+                    <p>
+                        Была внедрена логика сквозной нормализации синонимов и модельный замок: если в ветке зафиксирован интерес к семейству M2, последующие вопросы про полный привод или кареточный двигатель фильтруют комплектации только внутри M2, исключая случайную подмену карточки на складной Fold.
+                    </p>
+
+                    <h3 class="text-[20px] font-medium text-ink mt-8 mb-3">6. Отказоустойчивый каскад Gemini API</h3>
+                    <p>
+                        Бесперебойность работы обеспечивается динамическим fallback-перебором из 6 моделей семейства Gemini. При возникновении таймаута, лимита запросов (429) или недоступности узла (503) скрипт без потери контекста за миллисекунды переключается на резервную модель:
+                    </p>
+                    <div class="bg-cream border border-bone rounded-[12px] p-4 text-[13px] font-mono text-iron overflow-x-auto my-4">
+                        gemini-3.1-flash-lite → gemini-3.5-flash-lite → gemini-3.8-flash → gemini-4-argon → gemini-1.5-flash-8b → gemini-1.5-flash
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел 3: Разбор реальных сценариев До / После -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Разбор диалогов в бою: как изменилось поведение бота</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <p>
+                        Эффективность решения проверялась на реальных сложных сценариях сообщества, где предыдущая версия допускала ошибки:
+                    </p>
+
+                    <!-- Сценарий 1 -->
+                    <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle my-6">
+                        <span class="text-[12px] font-semibold tracking-wider uppercase text-electric-iris block mb-2">Сценарий 1: Вопрос под VK-клипом без сопроводительного текста</span>
+                        <p class="text-ink font-medium mb-3">Пользователь пишет: «Сколько такой стоит?» под роликом тест-драйва</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[14px]">
+                            <div class="p-4 rounded-[12px] bg-red-50/60 border border-red-150">
+                                <span class="font-medium text-red-700 block mb-1">До переработки</span>
+                                <p class="text-red-900/80">«Здравствуйте! Не совсем понятно, о какой модели идет речь, так как в посте нет информации. Напишите нам в личные сообщения группы.»</p>
+                            </div>
+                            <div class="p-4 rounded-[12px] bg-green-50/60 border border-green-150">
+                                <span class="font-medium text-green-700 block mb-1">После внедрения</span>
+                                <p class="text-green-900/80">«Здравствуйте! В клипе показан Медведь M2. Линейка стартует от 129 900 ₽ за версию PRO (задний привод) и до 169 900 ₽ за полноприводный DUAL. Какая именно модификация вам интереснее?»</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Сценарий 2 -->
+                    <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle my-6">
+                        <span class="text-[12px] font-semibold tracking-wider uppercase text-electric-iris block mb-2">Сценарий 2: Удержание контекста ветки диалога</span>
+                        <p class="text-ink font-medium mb-3">Пользователь продолжает ветку репликой: «А у полноприводного какая мощность и батарея?»</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[14px]">
+                            <div class="p-4 rounded-[12px] bg-red-50/60 border border-red-150">
+                                <span class="font-medium text-red-700 block mb-1">До переработки</span>
+                                <p class="text-red-900/80">«У нас есть разные полноприводные модели, например складной Fold или наборы электрификации. Уточните модель или напишите в ЛС.»</p>
+                            </div>
+                            <div class="p-4 rounded-[12px] bg-green-50/60 border border-green-150">
+                                <span class="font-medium text-green-700 block mb-1">После внедрения</span>
+                                <p class="text-green-900/80">«У Медведь M2 DUAL установлены два редукторных мотора суммарной пиковой мощностью до 2000W и аккумулятор 48V 20Ah. Это дает отличную тягу в крутые горки и запас хода до 60 км на одном заряде.»</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Сценарий 3 -->
+                    <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle my-6">
+                        <span class="text-[12px] font-semibold tracking-wider uppercase text-electric-iris block mb-2">Сценарий 3: Сравнение сложных комплектаций внутри линейки</span>
+                        <p class="text-ink font-medium mb-3">Пользователь спрашивает: «Что лучше для леса: кареточный или полный привод?»</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[14px]">
+                            <div class="p-4 rounded-[12px] bg-red-50/60 border border-red-150">
+                                <span class="font-medium text-red-700 block mb-1">До переработки</span>
+                                <p class="text-red-900/80">«Для леса хорошо подходит складной электровелосипед Fold 500W. По вопросу привода свяжитесь с менеджером в ЛС.»</p>
+                            </div>
+                            <div class="p-4 rounded-[12px] bg-green-50/60 border border-green-150">
+                                <span class="font-medium text-green-700 block mb-1">После внедрения</span>
+                                <p class="text-green-900/80">«Для крутых лесных подъемов и сыпучих грунтов надежнее M2 DUAL с двумя моторами: он отлично гребет по грязи. А кареточный M2 ULTRA с мотором Bafang идеален, если любите крутить педали и хотите максимальный крутящий момент через передачи байка.»</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел 4: Результаты и влияние на бизнес -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Результаты внедрения и влияние на бизнес-процессы</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong class="text-ink font-medium">100% покрытие комментариев:</strong> система работает непрерывно 24/7. Ответ публикуется с естественной рандомизированной задержкой 5-15 секунд, не создавая ощущения навязчивого робота.</li>
+                        <li><strong class="text-ink font-medium">Качественный прогрев до перехода в ЛС:</strong> клиент переходит в личные сообщения группы не с раздражением от отписок, а уже понимая отличия комплектаций, цену и сроки доставки. Это заметно повышает конверсию менеджеров по продажам.</li>
+                        <li><strong class="text-ink font-medium">Разгрузка контент-команды:</strong> маркетологи и комьюнити-менеджеры освобождены от рутинных ответов на вопросы «цена?», «какой вес?», «сколько едет?» и могут сфокусироваться на производстве контента и масштабировании трафика.</li>
+                        <li><strong class="text-ink font-medium">Соблюдение авторского бренд-тона:</strong> системный промпт жестко регламентирует объем (1 короткий емкий абзац), запрещает искусственные приветствия в середине диалога и блокирует вывод служебной системной информации.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Раздел 5: Честный технический долг -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Честный технический долг и точки роста</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <p>
+                        Проект находится в стадии активной боевой эксплуатации. Для инженерной честности важно зафиксировать ограничения, которые предстоит закрыть на следующих этапах:
+                    </p>
+                    <div class="space-y-4 my-6">
+                        <div class="p-5 bg-paper border border-bone rounded-[14px] shadow-relume-subtle">
+                            <strong class="text-ink font-medium block mb-1">1. Персистентное хранилище веток диалогов</strong>
+                            <p class="text-[15px] text-fog">Сейчас память веток хранится в оперативной памяти процесса (in-memory deque). При очередном перезапуске сервиса или автоматическом редеплое контейнера на Render история открытых веток сбрасывается. В планах перенос состояния в легковесную базу данных (Redis или SQLite).</p>
+                        </div>
+                        <div class="p-5 bg-paper border border-bone rounded-[14px] shadow-relume-subtle">
+                            <strong class="text-ink font-medium block mb-1">2. Сквозная аналитика продаж и ROMI</strong>
+                            <p class="text-[15px] text-fog">Пока бот решает задачу качественного комьюнити-менеджмента и удержания интереса. Следующий шаг: генерация персональных UTM-меток и промокодов в комментариях с пробросом ClientID в CRM-систему для точного расчета выручки и окупаемости рекламы.</p>
+                        </div>
+                        <div class="p-5 bg-paper border border-bone rounded-[14px] shadow-relume-subtle">
+                            <strong class="text-ink font-medium block mb-1">3. Ротация секретов и централизованный конфиг</strong>
+                            <p class="text-[15px] text-fog">Завершить полный вынос всех токенов доступа и конфигураций сезонных акций из файлов в защищенные переменные окружения Render и Secret Manager.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-6 bg-ink text-paper rounded-[16px]">
+                        <p class="font-medium text-[19px] mb-2">Главный вывод</p>
+                        <p class="text-[16px] leading-[1.65]">
+                            Искусственный интеллект в коммерческом маркетинге эффективен только тогда, когда он жестко привязан к актуальным фактам компании. Настоящая ценность решения не в самой генерации фраз нейросетью, а в надежном инженерном контуре: синхронизации каталога, управлении памятью диалогов и защите от продуктовых искажений.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Назад к кейсам направления -->
+        <div class="mt-12 pt-6 border-t border-bone">
+            <a href="category-ai.html" class="inline-flex items-center min-h-[44px] text-[16px] font-medium text-electric-iris hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md">
+                ← Все кейсы направления «ИИ-контент и вайбкодинг»
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-bone mt-auto relative z-20">
+        <div class="max-w-[1200px] mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-[14px] text-fog">© 2026 Никита Копасов. CMO &amp; MarTech Expert.</div>
+            <div class="flex gap-6">
+                <a href="https://vk.com/kopasovnikita" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+                <a href="https://t.me/kopasovskiy" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
