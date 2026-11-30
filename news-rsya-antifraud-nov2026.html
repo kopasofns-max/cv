@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Разбор обновления РСЯ от ноября 2026: Яндекс перешёл к оценке каждого рекламного места. Что это меняет для бюджета, автостратегий и очистки от мусора.">
+    <title>Оценка рекламных мест в РСЯ и защита от фрода - Никита Копасов</title>
+    <link rel="canonical" href="https://kopasofns-max.github.io/cv/news-rsya-antifraud-nov2026.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'electric-iris': '#6248ff',
+                        'soft-lilac': '#b8adf5',
+                        'iris-mist': '#e0daff',
+                        'ink': '#161616',
+                        'iron': '#4d4d4c',
+                        'fog': '#686868',
+                        'bone': '#e4e2df',
+                        'cream': '#f1f0ee',
+                        'paper': '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    boxShadow: {
+                        'relume-subtle': '0px 1px 3px 0px rgba(0, 0, 0, 0.08), 0px 1px 2px 0px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-feature-settings: "ss01" on, "cv11" on;
+            background-color: theme('colors.cream');
+            color: theme('colors.ink');
+            -webkit-font-smoothing: antialiased;
+        }
+        .gradient-text {
+            background: linear-gradient(100deg, rgb(255, 116, 72), rgb(255, 72, 72) 42%, rgb(98, 72, 255) 85%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .article-body p {
+            margin-bottom: 1.25rem;
+        }
+        .article-body p:last-child {
+            margin-bottom: 0;
+        }
+        .data-table th, .data-table td {
+            padding: 12px 16px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #e4e2df;
+        }
+        .data-table th {
+            color: #686868;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .data-table td {
+            color: #161616;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+        .data-table tr:last-child td {
+            border-bottom: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Новая оценка рекламных мест в РСЯ: спасёт ли антифрод Яндекса бюджет от мусорного трафика",
+      "description": "Разбор ноябрьского обновления РСЯ 2026 года: как работает точечная оценка каждого рекламного места, зачем в Мастере отчётов оставили ручную чистку и где всё ещё сливаются бюджеты.",
+      "datePublished": "2026-11-30T08:00:00+03:00",
+      "dateModified": "2026-11-30T23:10:00+03:00",
+      "author": {
+        "@type": "Person",
+        "name": "Никита Копасов",
+        "url": "https://kopasofns-max.github.io/cv/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Никита Копасов"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kopasofns-max.github.io/cv/news-rsya-antifraud-nov2026.html"
+      }
+    }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- Навигация -->
+    <nav class="w-full max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between relative z-50">
+        <a href="index.html" class="flex items-center gap-2 min-h-[44px] hover:opacity-70 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Никита Копасов: на главную">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2L20.6603 7V17L12 22L3.33975 17V7L12 2Z" stroke="#161616" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-[16px] font-medium tracking-tight">Никита Копасов</span>
+        </a>
+        <a href="breakdowns.html" class="text-[16px] font-medium text-ink hover:text-electric-iris transition-colors min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Назад ко всем разборам">
+            <span class="hidden sm:inline">← Все разборы</span>
+            <span class="sm:hidden" aria-hidden="true">←</span>
+        </a>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="w-full max-w-[820px] mx-auto px-6 pt-10 pb-24 relative z-10">
+
+        <!-- Заголовок и метаданные -->
+        <header class="mb-10">
+            <div class="flex flex-wrap items-center gap-3 mb-5 text-[13px] text-fog">
+                <span class="px-2.5 py-1 rounded-md bg-paper border border-bone text-ink font-medium">Performance &amp; РСЯ</span>
+                <time datetime="2026-11-30">30 ноября 2026</time>
+                <span>•</span>
+                <span>~5 мин чтения</span>
+            </div>
+            <h1 class="text-[32px] sm:text-[44px] font-medium leading-[1.14] tracking-[-0.03em] text-ink mb-6">
+                Точечный антифрод в РСЯ: <span class="gradient-text">перестанут ли автостратегии сливать бюджет в мусорные приложения</span>
+            </h1>
+            <p class="text-[18px] sm:text-[20px] font-normal leading-[1.55] text-fog">
+                В конце ноября Яндекс перевёл Рекламную сеть на оценку каждого отдельного рекламного места вместо оценки целых сайтов и приложений. Разбираюсь, спасёт ли это бюджеты без ручной чистки и Python-скриптов.
+            </p>
+        </header>
+
+        <!-- Answer Box для GEO / AEO и быстрого чтения -->
+        <section aria-label="Главное за 30 секунд" class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle mb-12">
+            <div class="flex items-center gap-2 mb-3">
+                <span class="text-[12px] font-semibold uppercase tracking-[0.1em] text-electric-iris">Выжимка (Answer Box)</span>
+            </div>
+            <p class="text-[15px] text-ink leading-[1.6] font-medium mb-3">
+                В ноябре 2026 года Яндекс Директ внедрил систему оценки качества на уровне каждого отдельного рекламного места в РСЯ (по данным AdIndex и обновлений Директ Про).
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5 text-[14px] text-fog leading-[1.6]">
+                <li><strong class="text-ink font-medium">Что оценивает алгоритм:</strong> целевые действия после перехода в Яндекс Метрике, реальную вовлечённость и паттерны бот-трафика внутри конкретного блока, а не всего домена целиком.</li>
+                <li><strong class="text-ink font-medium">Где работает:</strong> включено по умолчанию во всех кампаниях РСЯ и служит сигналом для автоматической фильтрации фрода и модерации площадок.</li>
+                <li><strong class="text-ink font-medium">Что осталось на стороне маркетолога:</strong> в Мастере отчётов Директ Про добавили прямую блокировку площадок и выгрузку больших массивов CSV, потому что автоантифрод не отменяет нецелевую аудиторию в дорогих нишах.</li>
+            </ul>
+        </section>
+
+        <!-- Тело разбора -->
+        <article class="space-y-10 text-[16px] text-fog leading-[1.7] article-body">
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Что именно поменялось в ноябре</h2>
+                <p>
+                    Если раньше Яндекс оценивал качество трафика «крупными мазками» на уровне целых сайтов или разделов мобильных приложений, то в конце ноября система перешла на уровень каждого конкретного рекламного слота.
+                </p>
+                <p>
+                    Звучит технично. Логика такая: даже на нормальном сайте или в большом медиа один блок может стоять органично в контенте, а второй висеть вплотную к кнопке «Скачать» или «Закрыть», собирая случайные мисклики и ботов.
+                </p>
+                <p>
+                    Теперь Метрика привязывает посткликовую вовлечённость и конверсии к конкретному месту показа. Нашли аномальные скликивания или пустые мгновенные возвраты - место пессимизируется автоматически, а площадка попадает под жёсткую модерацию.
+                </p>
+                <p>
+                    Параллельно в Директ Про подтянули Мастер отчётов: разрешать или запрещать площадки РСЯ можно прямо внутри аналитики и выгружать большие отчёты в CSV без танцев с бубном.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Мой взгляд: где заканчивается антифрод и начинается слив бюджета</h2>
+                <p>
+                    Любой такой апдейт рекламные площадки подают как волшебную таблетку. Мол, включайте автостратегии, расслабляйтесь, нейросети сами отсекут весь шлак.
+                </p>
+                <p>
+                    Ок. Спорить с полезностью точечной фильтрации фрода глупо - это реально сильный шаг вперёд. Но у меня к этому есть один неудобный вопрос из реальной практики.
+                </p>
+                <p>
+                    Робот Яндекса неплохо умеет ловить <strong>технический фрод</strong> (кликфермы, скрипты, ботов, случайные нажатия на крестик). Но он совершенно не понимает <strong>бизнес-контекст вашего чека</strong>.
+                </p>
+                <p>
+                    Живой пример из моей работы. Недавно я принял в работу рекламный кабинет производителя премиальных электробайков с ценой до 690 000 ₽ (<a href="case-medved-direct.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">подробнее в кейсе «Медведь Электро»</a>). Там на ретаргетинге и в РСЯ улетело больше 25 тысяч рублей в ноль заявок.
+                </p>
+                <p>
+                    Когда я выгрузил сырые отчёты и прогнал их через Python, оказалось, что около 85% трафика сжирали не боты с кликферм. Это были живые люди, которые просто смотрели погоду на <code class="font-mono text-[14px] text-ink bg-paper px-1.5 py-0.5 rounded border border-bone">m.pogoda.yandex.ru</code>, чистили память телефона в китайской утилите <code class="font-mono text-[14px] text-ink bg-paper px-1.5 py-0.5 rounded border border-bone">com.miui.cleaner</code> или раскладывали пасьянс Маджонг.
+                </p>
+                <p>
+                    Для Яндекса эти рекламные места были абсолютно «чистыми» по антифроду! Там сидели реальные люди, они кликали и даже догружали первый экран. Просто школьник или пенсионер в Маджонге никогда не купит карбоновый электровелосипед за полмиллиона рублей.
+                </p>
+                <p>
+                    То же самое я видел в B2B-аутстаффинге линейного персонала (<a href="case-outstaff-direct.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">кейс по найму курьеров и грузчиков по РФ</a>): поиск стабильно давал подтверждённую анкету за 520-700 ₽, а широкая РСЯ задирала цену кандидата до 1 976 ₽. Пришлось резать её руками.
+                </p>
+            </section>
+
+            <!-- Таблица сравнения (хорошо для GEO/AEO и читателей) -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Что закрывает алгоритм, а что всё равно делать руками</h2>
+                <div class="bg-paper border border-bone rounded-[16px] overflow-x-auto shadow-relume-subtle my-4">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr class="bg-cream/60">
+                                <th>Проблема в РСЯ</th>
+                                <th>Как было раньше</th>
+                                <th>С ноябрьским апдейтом 2026</th>
+                                <th>Что всё равно делаем сами</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Бот-трафик и склик блоков</td>
+                                <td>Оценка на уровне целого сайта или раздела приложения</td>
+                                <td>Фильтрация каждого отдельного слота по поведению в Метрике</td>
+                                <td>Проверяем аномальный CTR (&gt;5-8% в РСЯ) и 100% отказов раз в неделю</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Нецелевые мобильные игры и чистилки</td>
+                                <td>Слив до ручного запрета через список площадок</td>
+                                <td>Мисклики режутся чуть лучше, но «живые» случайные клики остаются</td>
+                                <td>Сразу на старте заливаем свой блэклист (`com.*`, игры, гдз, погода)</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Обучение автостратегий на мусоре</td>
+                                <td>Цель «клик» или микроконверсия сжигает сплит</td>
+                                <td>Новый Мастер отчётов даёт выгрузку CSV и быстрый бан площадок</td>
+                                <td>Обучаем стратегии строго на SQL/заказах из CRM, а не на открытии формы</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Что делать прямо сейчас: чек-лист на 10 минут</h2>
+                <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle space-y-4">
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">1</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Не снимайте старые блэклисты площадок</strong>
+                            <span class="text-[14px]">Внутренняя антифрод-система защищает от роботов, а не от нецелевой аудитории. Для дорогих чеков и B2B мобильные игры и погодные виджеты по-прежнему нужно блокировать превентивно.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">2</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Заберите новый Мастер отчётов для регулярного аудита</strong>
+                            <span class="text-[14px]">Раз в 7-10 дней выгружайте площадки в CSV (новая фича в Директ Про) и смотрите не на клики, которые нельзя намазать на хлеб, а на доходимость до квалифицированной заявки.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">3</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Прокидывайте реальные статусы из CRM в Метрику</strong>
+                            <span class="text-[14px]">Новая оценка рекламных мест учится именно по целевым действиям из Метрики. Если вы передаёте туда «просмотр страницы», алгоритм будет искать зевак. Передаёте «заказ создан в amoCRM» (<a href="case-analytics-5k-medved.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">как я собирал здесь</a>) - алгоритм начнёт отбирать нормальные площадки.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pt-4 border-t border-bone">
+                <p class="text-[15px] text-ink font-medium mb-2">Вывод без розовых единорогов:</p>
+                <p>
+                    Апдейт Яндекса полезный и однозначно снизит долю тупого бот-фрода в сетях. Но автопилот в кабинете всё ещё не заменяет голову маркетолога и нормальную сквозную аналитику. Пока конкуренты слепо надеются на алгоритмы, вы выигрываете за счёт чистой воронки данных и отсечения мусора на входе.
+                </p>
+            </section>
+
+        </article>
+
+        <!-- Ссылка на обсуждение / Контакт -->
+        <aside class="mt-14 bg-paper border border-bone rounded-[16px] p-6 sm:p-8 shadow-relume-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+                <div class="text-[18px] font-medium text-ink mb-1">Сливает РСЯ или скачет стоимость лида?</div>
+                <p class="text-[14px] text-fog">Напишите мне в Telegram - посмотрю кабинет, покажу, где сгорает сплит и как перевести стратегию на реальные заказы.</p>
+            </div>
+            <a href="https://t.me/kopasovskiy" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-electric-iris text-paper font-medium text-[15px] px-6 py-3 rounded-[8px] shadow-relume-subtle hover:opacity-90 transition-opacity">
+                Написать в Telegram
+            </a>
+        </aside>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer class="w-full border-t border-bone mt-auto relative z-20">
+        <div class="max-w-[1200px] mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-[14px] text-fog">© 2026 Никита Копасов. CMO &amp; MarTech Expert.</div>
+            <div class="flex gap-6">
+                <a href="https://vk.com/kopasovnikita" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+                <a href="https://t.me/kopasovskiy" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
