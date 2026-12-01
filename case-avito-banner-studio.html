@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Кейс: создание AI-студии баннеров для Авито (Avito Banner Safe-Zone Studio) на базе Google Gemini Canvas и HTML5 Canvas. Как убрать зависимость от дизайнеров и исключить обрезку креативов в ленте 1:1.">
+    <title>Кейс: Avito Banner Safe-Zone Studio на Gemini Canvas - Никита Копасов</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'electric-iris': '#6248ff',
+                        'soft-lilac': '#b8adf5',
+                        'iris-mist': '#e0daff',
+                        'ink': '#161616',
+                        'iron': '#4d4d4c',
+                        'fog': '#686868',
+                        'bone': '#e4e2df',
+                        'cream': '#f1f0ee',
+                        'paper': '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'relume-subtle': '0px 1px 3px 0px rgba(0,0,0,.08), 0px 1px 2px 0px rgba(0,0,0,.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-feature-settings: "ss01" on, "cv11" on; background-color: theme('colors.cream'); color: theme('colors.ink'); -webkit-font-smoothing: antialiased; }
+        .gradient-text { background: linear-gradient(100deg, rgb(255,116,72), rgb(255,72,72) 42%, rgb(98,72,255) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        .case-content p { margin-bottom: 1.25rem; }
+        .case-content p:last-child { margin-bottom: 0; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- Navigation -->
+    <nav class="w-full max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between relative z-50">
+        <a href="index.html" class="flex items-center gap-2 min-h-[44px] hover:opacity-70 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Никита Копасов: на главную">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2L20.6603 7V17L12 22L3.33975 17V7L12 2Z" stroke="#161616" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-[16px] font-medium tracking-tight">Никита Копасов</span>
+        </a>
+        <a href="category-analytics.html" class="text-[16px] font-medium text-ink hover:text-electric-iris transition-colors min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Назад к кейсам направления">
+            <span class="hidden sm:inline">← Кейсы направления</span>
+            <span class="sm:hidden" aria-hidden="true">←</span>
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="w-full max-w-[900px] mx-auto px-6 pt-12 pb-24 relative z-10">
+        
+        <!-- Header -->
+        <header class="mb-10">
+            <h1 class="text-[32px] sm:text-[48px] font-medium leading-[1.12] tracking-[-0.03em] text-ink mb-6">
+                Вайбкодинг против срывов сроков: <span class="gradient-text">AI-студия баннеров для Авито на Gemini Canvas</span>
+            </h1>
+            <p class="text-[18px] sm:text-[20px] font-normal leading-[1.55] text-fog max-w-[760px] mb-6">
+                Как я заменил долгую верстку в Photoshop и бесконечные правки с фрилансерами собственным интерактивным веб-редактором внутри Gemini. Генерация героев, 18+ шаблонов дизайна, математическая защита Safe Zone (4:3 против 1:1) и готовый PNG за 2 минуты.
+            </p>
+            <div class="flex flex-wrap gap-2.5 mt-6">
+                <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">HR / Массовый найм и Авито</span>
+                <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Vibe-coding / Gemini Canvas</span>
+                <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Code-as-Design</span>
+                <span class="bg-electric-iris text-paper px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Работающее приложение</span>
+            </div>
+
+            <div class="flex flex-wrap gap-3 mt-6">
+                <a href="https://share.gemini.google/BOjrvXQ8FwNF" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-ink text-paper px-4 py-2.5 rounded-[10px] text-[14px] font-medium hover:bg-electric-iris transition-colors min-h-[44px]">
+                    Открыть приложение в Gemini Canvas ↗
+                </a>
+                <a href="https://share.gemini.google/13eJrLrHOGoS" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-paper border border-bone text-ink px-4 py-2.5 rounded-[10px] text-[14px] font-medium hover:border-electric-iris hover:text-electric-iris transition-colors min-h-[44px]">
+                    История разработки в чате Gemini ↗
+                </a>
+            </div>
+        </header>
+
+        <!-- Стек и технологии -->
+        <div class="border-y border-bone py-5 mb-10">
+            <p class="text-[13px] text-fog font-medium uppercase tracking-[0.12em] mb-2">Стек и архитектура</p>
+            <p class="text-[16px] text-ink font-medium leading-[1.6]">
+                Google Gemini Canvas, Gemini Image Generation (<code class="font-mono text-[13px] bg-paper border border-bone px-1.5 py-0.5 rounded">gemini-3.1-flash-image</code>), HTML5 Canvas 2D API (нативный буфер 1280×960), Vanilla JavaScript, Global Color-Difference Chroma Keyer, Edge-Gradient &amp; YCbCr Skin Shields, Cyrillic Google Fonts (Montserrat, Bebas Neue, Rubik, Inter, Caveat), localStorage
+            </p>
+        </div>
+
+        <!-- Результат в цифрах -->
+        <h2 class="text-[26px] font-medium text-ink mb-5">Результат в цифрах</h2>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+            <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
+                <dt class="text-[14px] text-fog">Скорость сборки креатива</dt>
+                <dd class="text-[26px] font-medium text-ink mt-2">~2 минуты</dd>
+                <dd class="text-[14px] text-electric-iris mt-2">Вместо 1-2 дней ожидания дизайнера</dd>
+            </div>
+            <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
+                <dt class="text-[14px] text-fog">Библиотека шаблонов</dt>
+                <dd class="text-[26px] font-medium text-ink mt-2">18+ стилей</dd>
+                <dd class="text-[14px] text-electric-iris mt-2">6 брендовых палитр и 8 пресетов профессий</dd>
+            </div>
+            <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
+                <dt class="text-[14px] text-fog">Брак при обрезке в ленте 1:1</dt>
+                <dd class="text-[26px] font-medium text-ink mt-2">0% ошибок</dd>
+                <dd class="text-[14px] text-electric-iris mt-2">Жесткая Safe Zone (180..1100 px) и превью</dd>
+            </div>
+            <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
+                <dt class="text-[14px] text-fog">Инфраструктура и софт</dt>
+                <dd class="text-[26px] font-medium text-ink mt-2">1 HTML-файл</dd>
+                <dd class="text-[14px] text-electric-iris mt-2">Работает в браузере без серверов и подписок</dd>
+            </div>
+        </dl>
+
+        <!-- Тело кейса -->
+        <div class="space-y-12">
+
+            <!-- Раздел 1: Зачем и кому нужен -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Зачем создан инструмент и кому он полезен</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <p>
+                        Проект родился из живой операционной боли в массовом найме персонала на Авито (аутстафф и логистика: курьеры, грузчики, кладовщики, сборщики заказов, кассиры, водители погрузчиков). Привлеченный фрилансер-авитолог систематически срывал дедлайны и присылал слабые шаблонные картинки.
+                    </p>
+                    <p>
+                        На Авито нельзя загрузить один удачный макет на всю страну и забыть о нем. Чтобы алгоритмы площадки не резали охваты, не блокировали объявления как дубли и не выжигали аудиторию, по каждому городу и профессии нужно постоянно выпускать свежие визуальные вариации и тестировать разные офферы. Делать десятки ресайзов вручную в Figma или Photoshop долго и дорого.
+                    </p>
+
+                    <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle my-6 space-y-4">
+                        <p class="text-ink font-medium text-[17px]">Кому этот сервис экономит время и бюджет:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong class="text-ink font-medium">Авитологам и перформанс-маркетологам:</strong> быстрая штамповка уникальных креативов под десятки городов и A/B-тесты заголовков за считанные минуты.</li>
+                            <li><strong class="text-ink font-medium">HR-отделам и агентствам массового найма:</strong> переключение ролей (курьер, склад, касса, погрузчик) и корпоративных цветов (Авито, Ozon, WB, СДЭК, Такси) в один клик.</li>
+                            <li><strong class="text-ink font-medium">Предпринимателям без штатного дизайнера:</strong> получение макетов уровня агентства прямо в браузере без оплаты 1 500 - 3 000 ₽ за каждый новый баннер.</li>
+                        </ul>
+                    </div>
+
+                    <p>
+                        Сначала я пытался чинить макеты прямо в чате через генерацию картинок и даже описал строгий навык верстки <code class="font-mono text-[13px] bg-paper border border-bone px-1.5 py-0.5 rounded">avito-banner-layout</code>. Но эксперимент быстро показал: диффузионные модели не понимают пиксельных границ, искажают кириллицу и произвольно уводят текст за край кадра.
+                    </p>
+                    <p>
+                        Тогда подход сменили на <strong class="text-ink font-medium">Code-as-Design</strong>: нейросеть отвечает только за генерацию персонажей и сцен фона, а всю композицию, шрифты, цвета и проверку безопасных зон берет на себя детерминированный код на HTML5 Canvas внутри Gemini Canvas.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Раздел 2: Ловушка Авито 4:3 vs 1:1 -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Главная техническая проблема Авито: формат 4:3 против обрезки 1:1</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7] mb-6">
+                    <p>
+                        Большинство баннеров для Авито «умирают» из-за одной неочевидной особенности интерфейса площадки. При загрузке Авито требует картинку <strong class="text-ink font-medium">4:3 (1280×960 px)</strong> и показывает ее целиком внутри открытой карточки объявления.
+                    </p>
+                    <p>
+                        Но в общей выдаче, поиске и мобильной ленте алгоритм автоматически обрезает изображение до центрального квадрата <strong class="text-ink font-medium">1:1 (960×960 px)</strong>, беспощадно отрезая по <strong class="text-ink font-medium">160 пикселей слева (0..160 px)</strong> и <strong class="text-ink font-medium">160 пикселей справа (1120..1280 px)</strong>.
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 mb-6">
+                        <li>Если сверстать заголовок или кнопку от края холста, в ленте Авито полслова просто исчезнет, и CTR рухнет.</li>
+                        <li>Если оставить по бокам пустые белые поля, объявление в десктопной карточке выглядит как дешевая заплатка.</li>
+                        <li>В <strong class="text-ink font-medium">Avito Banner Safe-Zone Studio</strong> текстовый якорь жестко привязан к безопасной зоне <strong class="text-ink font-medium">X = 180..1100 px</strong> (отступ +20 px от линии реза), а фон и второстепенные детали (край кузова авто, коробки) растягиваются на весь холст 1280 px.</li>
+                    </ul>
+                </div>
+
+                <figure class="bg-paper border border-bone rounded-[16px] p-3 shadow-relume-subtle mb-6">
+                    <img src="img/avito-studio-safezone-diagram.png" alt="Схема геометрии холста Avito Banner Safe-Zone Studio: сравнение карточки 1280x960 (4:3) и квадратного превью в ленте 960x960 (1:1)" class="w-full h-auto rounded-[10px]" loading="lazy">
+                    <figcaption class="px-2 pt-3 pb-1 text-[13px] text-fog leading-[1.6]">
+                        Архитектура холста в студии: боковые полосы по 160 px служат фоновым «воздухом» для карточки 4:3, а все офферы, лица героев и CTA-кнопка удерживаются в Safe Zone 180..1100 px.
+                    </figcaption>
+                </figure>
+
+                <figure class="bg-paper border border-bone rounded-[16px] p-3 shadow-relume-subtle">
+                    <img src="img/avito-studio-split-darken.jpg" alt="Режим Затемнить срез Авито по 160 px в интерфейсе Avito Banner Safe-Zone Studio" class="w-full h-auto rounded-[10px]" loading="lazy">
+                    <figcaption class="px-2 pt-3 pb-1 text-[13px] text-fog leading-[1.6]">
+                        Включенный тумблер «Затемнить срез Авито (по 160 px)» на стиле «Классика доставки»: пользователь сразу видит, какая часть фона скроется в квадратной ленте, а текст и курьер остаются в центре внимания.
+                    </figcaption>
+                </figure>
+            </section>
+
+            <!-- Раздел 3: Функционал приложения -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Функционал студии: от идеи до PNG за пару кликов</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7] mb-6">
+                    <p>
+                        Редактор спроектирован так, чтобы маркетолог без навыков дизайна не мог «сломать» композицию, но при этом имел полную свободу настройки под конкретную вакансию или бренд заказчика:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+                        <div class="bg-paper border border-bone rounded-[14px] p-5 shadow-relume-subtle">
+                            <h3 class="text-[17px] font-medium text-ink mb-2">1. Стили и палитры брендов</h3>
+                            <p class="text-[14px] text-fog leading-[1.55]">
+                                Более 18 нумерованных шаблонов верстки с отбором избранного (<code class="font-mono text-[12px]">localStorage</code>). В один клик переключаются 6 палитр под популярные бренды и ниши (Авито / Зеленый, Ozon / Оранж, СДЭК / Синий, WB / Фиолет, Срочно / Красный, Такси / Желтый) или любой кастомный HEX-цвет с автоконтрастом текста.
+                            </p>
+                        </div>
+                        <div class="bg-paper border border-bone rounded-[14px] p-5 shadow-relume-subtle">
+                            <h3 class="text-[17px] font-medium text-ink mb-2">2. Три режима фона</h3>
+                            <p class="text-[14px] text-fog leading-[1.55]">
+                                Встроенная векторная графика стиля (сплиты, полосы скорости, геометрические акценты), загрузка собственной фотографии или генерация уникальной атмосферной сцены через Gemini AI с управлением масштабом, размытием и затемнением.
+                            </p>
+                        </div>
+                        <div class="bg-paper border border-bone rounded-[14px] p-5 shadow-relume-subtle">
+                            <h3 class="text-[17px] font-medium text-ink mb-2">3. 8 готовых профессий и AI-герой</h3>
+                            <p class="text-[14px] text-fog leading-[1.55]">
+                                Пресеты промптов под ключевые массовые вакансии (Курьер, Кассир, Работник зала, Продавец, Грузчик, Разнорабочий, Сотрудник склада, Водитель погрузчика). Можно сгенерировать нового героя через <code class="font-mono text-[12px]">gemini-3.1-flash-image</code>, покрутить вариации или загрузить свое фото сотрудника.
+                            </p>
+                        </div>
+                        <div class="bg-paper border border-bone rounded-[14px] p-5 shadow-relume-subtle">
+                            <h3 class="text-[17px] font-medium text-ink mb-2">4. Независимые слои и двойной экспорт</h3>
+                            <p class="text-[14px] text-fog leading-[1.55]">
+                                Шесть управляемых слоев на холсте: Авто (клик), Персонаж, Заголовок, Список, Кнопка и Фон. Свободное перетаскивание мышкой, масштаб, отзеркаливание и наклон героя (-30°..+30°), 5 форм кнопки CTA, а на выходе - проверка 960×960 и скачивание чистого PNG 1280×960.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <figure class="bg-paper border border-bone rounded-[16px] p-3 shadow-relume-subtle mb-6">
+                    <img src="img/avito-studio-main.jpg" alt="Интерфейс Avito Banner Safe-Zone Studio: палитры, пресеты 8 профессий, генерация героя и сетка Safe Zone" class="w-full h-auto rounded-[10px]" loading="lazy">
+                    <figcaption class="px-2 pt-3 pb-1 text-[13px] text-fog leading-[1.6]">
+                        Рабочее окно студии внутри Gemini Canvas: слева настраиваются палитры (Авито, Ozon, СДЭК, WB, Такси), 8 готовых профессий и инструменты коррекции героя; в центре расположен интерактивный холст с безопасной зоной.
+                    </figcaption>
+                </figure>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <figure class="bg-paper border border-bone rounded-[16px] p-3 shadow-relume-subtle">
+                        <img src="img/avito-studio-warehouse.jpg" alt="Стиль Реалистичный склад с атмосферным светом и зеленой брендовой палитрой" class="w-full h-auto rounded-[10px]" loading="lazy">
+                        <figcaption class="px-2 pt-3 pb-1 text-[12.5px] text-fog leading-[1.55]">
+                            Темный стиль с атмосферным светом склада и переключением цвета на фирменный зеленый бренд.
+                        </figcaption>
+                    </figure>
+                    <figure class="bg-paper border border-bone rounded-[16px] p-3 shadow-relume-subtle">
+                        <img src="img/avito-studio-speed-stripes.jpg" alt="Стиль Динамичные полосы скорости с AI-героем в оранжевом жилете и сканером" class="w-full h-auto rounded-[10px]" loading="lazy">
+                        <figcaption class="px-2 pt-3 pb-1 text-[12.5px] text-fog leading-[1.55]">
+                            Стиль с полосами скорости и кастомным промптом: сборщица заказов в ярком сигнальном жилете со сканером.
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- Раздел 4: Инженерные проблемы и решения -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Какие технические проблемы возникли и как мы их решили</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7] mb-6">
+                    <p>
+                        За простым на вид интерфейсом скрыто больше десятка инженерных итераций из живого диалога разработки. Почти все сложности упирались в обработку растровой графики на клиенте и точность мыши на Canvas:
+                    </p>
+
+                    <div class="space-y-5 mt-6">
+                        <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle">
+                            <h3 class="text-[18px] font-medium text-ink mb-2">1. «Съеденные» зубы, белая форма и зеленые пятна на коже (Chroma-Key)</h3>
+                            <p class="text-[15px] text-fog leading-[1.6] mb-3">
+                                На первых версиях модель генерировала героев на белом студийном фоне, а алгоритм вырезал фон заливкой (Flood Fill). В результате вместе с фоном исчезали белые зубы, белки глаз, светлые футболки, бумажные стаканы и белые фургоны. Когда фон сменили на зеленый хромакей, агрессивное вычитание зеленого канала начало давать грязно-зеленый рефлекс на коже и руках.
+                            </p>
+                            <p class="text-[15px] text-ink leading-[1.6]">
+                                <strong class="font-medium">Решение:</strong> перевели генерацию героев на <strong class="font-medium">Magenta Chroma-Key (#FF00FF)</strong> с нейтральным светом 5500K и написали субмиллисекундный <em>Global Color-Difference Keyer</em>. Алгоритм автоматически вычищает внутренние замкнутые контуры (просветы между руками, ручки пакетов, сетку тележек), при этом защищает темные тона (<code class="font-mono text-[12px]">maxVal &lt; 65</code>) и нейтральные белые/серые детали машин (<code class="font-mono text-[12px]">saturationDelta &lt; 38</code>). Дополнительно добавили кнопку <strong class="font-medium">«Очистить кожу»</strong> для снятия цветовых рефлексов без потери качества RGB и ручные кисти <strong class="font-medium">«Ластик» / «Вернуть»</strong> с восстановлением из несжатого <code class="font-mono text-[12px]">rawCanvas</code>.
+                            </p>
+                        </div>
+
+                        <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle">
+                            <h3 class="text-[18px] font-medium text-ink mb-2">2. Переполнение экрана и рассинхрон кистей при зуме и наклоне</h3>
+                            <p class="text-[15px] text-fog leading-[1.6] mb-3">
+                                По мере добавления настроек левая колонка уезжала вниз и утаскивала холст за пределы экрана. А при сжатии холста под маленький экран ноутбука курсор ластика рисовал со сдвигом относительно видимой картинки, особенно если персонаж был наклонен.
+                            </p>
+                            <p class="text-[15px] text-ink leading-[1.6]">
+                                <strong class="font-medium">Решение:</strong> заперли каркас в <code class="font-mono text-[12px]">100vh</code> с независимым скроллом панели. Внутренний рендер всегда работает в нативном разрешении 1280×960 для идеальной резкости PNG, а превью масштабируется CSS-зумом (Вписать / 50% / 75% / 100%). Координаты мыши пересчитываются функцией <code class="font-mono text-[12px]">getCanvasPos()</code>, а кисти ластика используют обратную матрицу поворота при наклоне героя (-30°..+30°).
+                            </p>
+                        </div>
+
+                        <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle">
+                            <h3 class="text-[18px] font-medium text-ink mb-2">3. «Залипание» слоев при клике и наложение текста</h3>
+                            <p class="text-[15px] text-fog leading-[1.6] mb-3">
+                                Прозрачная рамка PNG-героя часто перекрывала заголовок: пользователь пытался сдвинуть текст, но двигал персонажа или кнопку. Кроме того, в плотных макетах длинный заголовок наезжал на буллиты оффера, а пустые поля не удалялись из-за жестких текстовых фоллбэков.
+                            </p>
+                            <p class="text-[15px] text-ink leading-[1.6]">
+                                <strong class="font-medium">Решение:</strong> внедрили попиксельный <strong class="font-medium">Alpha Hit-Testing</strong> (<code class="font-mono text-[12px]">alpha &gt; 25</code> с учетом масштаба, флипа и угла), точные рамки строк через <code class="font-mono text-[12px]">measureText</code> и явную панель переключения 6 слоев. Позицию списка привязали к реальной высоте заголовка (<code class="font-mono text-[12px]">lastTitleEndY + 24</code>), а для ширины CTA-кнопок настроили автоподгонку под текст.
+                            </p>
+                        </div>
+
+                        <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle">
+                            <h3 class="text-[18px] font-medium text-ink mb-2">4. Автоконтраст палитр и отказоустойчивый рендер</h3>
+                            <p class="text-[15px] text-fog leading-[1.6]">
+                                При смене фирменного цвета на темный или ярко-желтый в части шаблонов текст сливался с фоном, а редкие сбои при переключении кастомных полей замораживали интерфейс. Проблему закрыли функцией расчета яркости <code class="font-mono text-[12px]">getAutoContrastColor</code> (динамический выбор черного или белого цвета шрифта), полифиллом <code class="font-mono text-[12px]">roundRect</code> и изоляцией рендера в <code class="font-mono text-[12px]">try/catch</code> с интерактивным 4-шаговым онбордингом прямо на холсте.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <figure class="bg-paper border border-bone rounded-[16px] p-3 shadow-relume-subtle">
+                    <img src="img/avito-studio-text-blocks.jpg" alt="Управление масштабом, смещением и текстовыми блоками с якорем X = 180 PX внутри студии" class="w-full h-auto rounded-[10px]" loading="lazy">
+                    <figcaption class="px-2 pt-3 pb-1 text-[13px] text-fog leading-[1.6]">
+                        Тонкая подстройка позиции героя (масштаб, смещение по X/Y, наклон) и привязка текстового блока к границе Safe Zone X = 180 px с автоматической очисткой кожи персонажа (#3).
+                    </figcaption>
+                </figure>
+            </section>
+
+            <!-- Раздел 5: Финальный результат на выходе -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Финальный баннер на выходе</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7] mb-6">
+                    <p>
+                        После настройки заголовка, условий, цвета и позиции героя студия отдает готовый PNG 1280×960 без водяных знаков и артефактов. Обратите внимание на композицию ниже: в карточке 4:3 белый фургон справа органично заполняет правую зону обрезки 160 px, но даже при жестком квадратном кропе 1:1 в ленте Авито водитель, планшет, весь заголовок, три буллита и желтая кнопка остаются полностью читаемыми.
+                    </p>
+                </div>
+
+                <figure class="bg-paper border border-bone rounded-[16px] p-3 shadow-relume-subtle">
+                    <img src="img/avito-studio-exported-van.jpg" alt="Экспортированный готовый креатив 1280x960 из Avito Banner Safe-Zone Studio с водителем и фургоном" class="w-full h-auto rounded-[10px]" loading="lazy">
+                    <figcaption class="px-2 pt-3 pb-1 text-[13px] text-fog leading-[1.6]">
+                        Готовый экспортированный баннер 1280×960 px: чистый сплит-дизайн, AI-персонаж без хромакейных ореолов, резкая векторная типографика и идеальное попадание всех смыслов в Safe Zone.
+                    </figcaption>
+                </figure>
+            </section>
+
+            <!-- Раздел 6: Итоги и выводы -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Выводы</h2>
+                <div class="case-content text-[16px] text-fog leading-[1.7]">
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong class="text-ink font-medium">ИИ лучше работает в связке с кодом, чем в одиночку:</strong> попытка заставить нейросеть рисовать готовый баннер с текстом с нуля всегда проигрывает гибриду «нейросеть для ассетов + HTML5 Canvas для верстки и сетки».</li>
+                        <li><strong class="text-ink font-medium">Внутренние инструменты окупаются с первой недели:</strong> вместо того чтобы неделями искать нового дизайнера и переплачивать за типовые ресайзы, можно собрать узкоспециализированную студию точно под ограничения рекламной площадки.</li>
+                        <li><strong class="text-ink font-medium">Скорость A/B-тестов решает экономику на Авито:</strong> когда запуск новой вариации баннера занимает 2 минуты, маркетолог тестирует в 5-10 раз больше гипотез по офферам и цветам без роста бюджета на продакшен.</li>
+                    </ul>
+
+                    <div class="mt-8 p-6 bg-ink text-paper rounded-[16px]">
+                        <p class="font-medium text-[19px] mb-2">Главный вывод</p>
+                        <p class="text-[16px] leading-[1.65]">
+                            Вайбкодинг превращает маркетолога из заказчика, который ждет правок от подрядчиков, в самостоятельного продакт-инженера. Знание болей площадки (как кроп 4:3 vs 1:1 на Авито) в паре с Gemini Canvas позволяет за пару вечеров закрыть процесс производства рекламы целиком.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Назад к кейсам -->
+        <div class="mt-12 pt-6 border-t border-bone flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <a href="category-analytics.html" class="inline-flex items-center min-h-[44px] text-[16px] font-medium text-electric-iris hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md">
+                ← Все кейсы направления «Сквозная аналитика, AI-менеджеры и вайбкодинг»
+            </a>
+            <a href="https://share.gemini.google/BOjrvXQ8FwNF" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] text-[15px] font-medium text-iron hover:text-electric-iris transition-colors">
+                Запустить студию в Gemini ↗
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-bone mt-auto relative z-20">
+        <div class="max-w-[1200px] mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-[14px] text-fog">© 2026 Никита Копасов. CMO &amp; MarTech Expert.</div>
+            <div class="flex gap-6">
+                <a href="https://vk.com/kopasovnikita" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+                <a href="https://t.me/kopasovskiy" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
