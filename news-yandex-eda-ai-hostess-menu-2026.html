@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Разбор осеннего дайджеста Яндекс Еды: как ИИ-хостес добирает ночные брони, что реально даёт самовывоз и как перекрыть комиссию динамической наценкой.">
+    <title>ИИ-хостес и контент меню в Яндекс Еде: разбор - Никита Копасов</title>
+    <link rel="canonical" href="https://kopasofns-max.github.io/cv/news-yandex-eda-ai-hostess-menu-2026.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'electric-iris': '#6248ff',
+                        'soft-lilac': '#b8adf5',
+                        'iris-mist': '#e0daff',
+                        'ink': '#161616',
+                        'iron': '#4d4d4c',
+                        'fog': '#686868',
+                        'bone': '#e4e2df',
+                        'cream': '#f1f0ee',
+                        'paper': '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    boxShadow: {
+                        'relume-subtle': '0px 1px 3px 0px rgba(0, 0, 0, 0.08), 0px 1px 2px 0px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-feature-settings: "ss01" on, "cv11" on;
+            background-color: theme('colors.cream');
+            color: theme('colors.ink');
+            -webkit-font-smoothing: antialiased;
+        }
+        .gradient-text {
+            background: linear-gradient(100deg, rgb(255, 116, 72), rgb(255, 72, 72) 42%, rgb(98, 72, 255) 85%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .article-body p {
+            margin-bottom: 1.25rem;
+        }
+        .article-body p:last-child {
+            margin-bottom: 0;
+        }
+        .data-table th, .data-table td {
+            padding: 12px 16px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #e4e2df;
+        }
+        .data-table th {
+            color: #686868;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .data-table td {
+            color: #161616;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+        .data-table tr:last-child td {
+            border-bottom: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "ИИ-хостес, самовывоз и контент в меню: как рестораны теряют деньги на первой линии и внутри карточки Яндекс Еды",
+      "description": "Разбор осеннего дайджеста Яндекс Еды: работа голосового AI-агента на первой линии и в режиме второго пилота, экономика самовывоза и алгоритмы ранжирования карточек меню.",
+      "datePublished": "2026-12-01T08:30:00+03:00",
+      "dateModified": "2026-12-01T08:35:00+03:00",
+      "author": {
+        "@type": "Person",
+        "name": "Никита Копасов",
+        "url": "https://kopasofns-max.github.io/cv/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Никита Копасов"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kopasofns-max.github.io/cv/news-yandex-eda-ai-hostess-menu-2026.html"
+      }
+    }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- Навигация -->
+    <nav class="w-full max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between relative z-50">
+        <a href="index.html" class="flex items-center gap-2 min-h-[44px] hover:opacity-70 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Никита Копасов: на главную">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2L20.6603 7V17L12 22L3.33975 17V7L12 2Z" stroke="#161616" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-[16px] font-medium tracking-tight">Никита Копасов</span>
+        </a>
+        <a href="breakdowns.html" class="text-[16px] font-medium text-ink hover:text-electric-iris transition-colors min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Назад ко всем разборам">
+            <span class="hidden sm:inline">← Все разборы</span>
+            <span class="sm:hidden" aria-hidden="true">←</span>
+        </a>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="w-full max-w-[820px] mx-auto px-6 pt-10 pb-24 relative z-10">
+
+        <!-- Заголовок и метаданные -->
+        <header class="mb-10">
+            <div class="flex flex-wrap items-center gap-3 mb-5 text-[13px] text-fog">
+                <span class="px-2.5 py-1 rounded-md bg-paper border border-bone text-ink font-medium">HoReCa &amp; AI</span>
+                <time datetime="2026-12-01">1 декабря 2026</time>
+                <span>•</span>
+                <span>~5 мин чтения</span>
+            </div>
+            <h1 class="text-[32px] sm:text-[44px] font-medium leading-[1.14] tracking-[-0.03em] text-ink mb-6">
+                ИИ-хостес и контент меню в Яндекс Еде: <span class="gradient-text">где рестораны теряют деньги, пока персонал спит</span>
+            </h1>
+            <p class="text-[18px] sm:text-[20px] font-normal leading-[1.55] text-fog">
+                30 ноября в канале «Тема Еды» (Яндекс Еда) вышел осенний дайджест с тремя главными точками роста для заведений: голосовой ИИ-хостес, самовывоз и упаковка карточек меню. Разбираюсь как практик, где здесь реальная выручка, а где маркетологи сами себе стреляют в ногу.
+            </p>
+        </header>
+
+        <!-- Answer Box для GEO / AEO и быстрого чтения -->
+        <section aria-label="Главное за 30 секунд" class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle mb-12">
+            <div class="flex items-center gap-2 mb-3">
+                <span class="text-[12px] font-semibold uppercase tracking-[0.1em] text-electric-iris">Выжимка (Answer Box)</span>
+            </div>
+            <p class="text-[15px] text-ink leading-[1.6] font-medium mb-3">
+                По итогам осени 2026 года Яндекс Еда выделила три ключевых драйвера ресторанной выручки внутри своей экосистемы: автоматизацию звонков через «ИИ-хостес», подключение самовывоза и детальную проработку контента меню с КБЖУ.
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5 text-[14px] text-fog leading-[1.6]">
+                <li><strong class="text-ink font-medium">ИИ-хостес (Alice AI LLM + Yandex SpeechKit):</strong> работает круглосуточно (включая закрытые часы заведения) в связке со SmartReserve и RestoPlace. Доступны режимы «первой линии» (отвечает сразу, как в кейсе Yauza Place) и «второго пилота» (подхватывает вызов, если живой администратор не берёт трубку 10-15 секунд).</li>
+                <li><strong class="text-ink font-medium">Самовывоз:</strong> давно базовый стандарт с пониженной комиссией и без зависимости от курьеров. Но реальный объём таких заказов в приложении невелик, поэтому ждать чуда от одной кнопки не стоит - лучше использовать самовывоз как дополнительную точку на карте и способ разгрузить пики доставки.</li>
+                <li><strong class="text-ink font-medium">Контент и КБЖУ в меню:</strong> около 30% и более гостей выбирают ресторан по карточке меню, а полнота состава, фото и тегов напрямую поднимает карточку в ранжировании агрегатора.</li>
+            </ul>
+        </section>
+
+        <!-- Тело разбора -->
+        <article class="space-y-10 text-[16px] text-fog leading-[1.7] article-body">
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Что показал осенний дайджест Яндекс Еды</h2>
+                <p>
+                    В одном посте собрали всё, на что рестораны годами забивали с формулировкой «потом как-нибудь докрутим». Но когда стоимость привлечения гостя растёт, а маржу подъедают комиссии и аренда, именно эти рабочие детали решают, уйдёт клиент к соседям или оставит деньги у вас.
+                </p>
+                <p>
+                    Самая громкая история в подборке - голосовой ИИ-хостес на базе Alice AI LLM. Заведение больше не теряет бронь, когда администратор бежит с меню в зал или когда телефон звонит в 9 утра, а ресторан открывается в 12:00.
+                </p>
+                <p>
+                    Вторая история - докрутка самой карточки в агрегаторе: сочные фото, понятные категории, вес, состав, заполненное КБЖУ и базово включённый самовывоз. Карточка ресторана в Яндекс Еде давно перестала быть сухим прайс-листом и работает как полноценный продающий лендинг.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Мой взгляд: почему ИИ-агент на первой линии это не хайп, а чистая арифметика</h2>
+                <p>
+                    Я много работаю с HoReCa и знаю боль изнутри: можно идеально настроить таргет и привести горячих гостей (<a href="case-poneslos.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">как я делал для корпоративов в баре «Понеслось» с CPL 417 ₽</a>), а потом всё разобьётся о телефон или потерянную переписку.
+                </p>
+                <p>
+                    Пятница, 19:30. Полная посадка. Хостес ушла провожать компанию за столик, телефон звонит 40 секунд и сбрасывается. Итог: минус стол на 4-6 человек и минус 8 000 - 15 000 ₽ в кассе. Никакая рекламная кампания в отчёте не покажет вам эти потерянные деньги.
+                </p>
+                <p>
+                    Или другая классика: человек увидел рекламу ночью или утром по пути на работу, позвонил, услышал «Абонент недоступен» и пошёл бронировать туда, где ответили. С ИИ-хостес в режиме «второго пилота» звонок не падает в пустоту: через 10-15 секунд трубку берёт робот, уточняет дату, время, количество гостей и сам сажает бронь в SmartReserve или RestoPlace.
+                </p>
+                <p>
+                    В чём главный риск любого ИИ на первой линии - не важно, голосовой это хостес на телефоне или текстовый бот в соцсетях? В галлюцинациях и отрыве от реальной базы. Я плотно столкнулся с этим, когда собирал автономного AI-консультанта на Gemini для коммерческого сообщества (<a href="case-vk-ai-bot.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">подробнее в кейсе AI-бота во ВКонтакте</a>). Пока бот просто «отвечал из одного большого промпта», он путал модели и уводил людей в шаблонные отписки. Заработал он только тогда, когда получил жёсткую привязку к живому каталогу, память ветки и прямой запрет фантазировать без фактов.
+                </p>
+                <p>
+                    С ресторанным ИИ-хостес ровно та же физика: он реально добирает ночную и пиковую выручку, пока жёстко связан со свободной сеткой столов в SmartReserve или RestoPlace и чётко переводит нестандартные запросы вроде крупных банкетов на живого менеджера.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Меню, динамические цены и самовывоз: где деньги на самом деле</h2>
+                <p>
+                    Многие рестораторы до сих пор относятся к агрегаторам как к вынужденному злу с высокой комиссией (30-35%): «выгрузили меню как на сайте и забыли». На практике агрегатор нужно считать как управляемую витрину с отдельной юнит-экономикой.
+                </p>
+                <p>
+                    Когда мы запускали Яндекс Еду в кофейне Solo (<a href="case-solo.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">кейс роста выручки кофейни в 2,5 раза</a>) и выстраивали доставку в федеральной сети «Руки ВВерх! Бар» в 15 городах (<a href="case-rvbar.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">кейс роста прибыльности доставки с 1% до 15%</a>), мы не просто заливали блюда в базу. В Solo перед стартом разобрали конкурентов до стоимости за 1 грамм в каждой категории и заложили <strong>динамическую надбавку</strong> на позиции в Яндекс Еде. Блюда оставались в рынке по ценам, но полностью перекрывали комиссию сервиса. Итог: 126 заказов без платного буста внутри площадки и средний чек 1 158 ₽ (вдвое выше кассового чека кофейни 571 ₽), плюс перелив гостей к себе через листовки и QR-коды в пакетах.
+                </p>
+                <p>
+                    Если смотреть на дайджест Яндекс Еды через эту практику, вот как реально работают два других пункта:
+                </p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong class="text-ink font-medium">Контент меню и КБЖУ напрямую влияют на маржу:</strong> когда на витрине в агрегаторе стоит динамическая наценка, плохое фото или пустое описание без веса и КБЖУ сразу режут конверсию. Гость просто не понимает, за что он платит дороже, и уходит к соседям. А алгоритм Яндекс Еды видит низкую конверсию в корзину и опускает карточку вниз.</li>
+                    <li><strong class="text-ink font-medium">Что не так с хайпом вокруг самовывоза:</strong> большинство заведений и так давно включили самовывоз - здесь никто никому глаза не открыл. Комиссия там ниже и кухня меньше зависит от курьеров. Но надо быть реалистом: в Яндекс Еду люди заходят за доставкой до двери, поэтому самовывоз там заказывают редко. Считать его отдельным локомотивом выручки наивно. Рабочая роль самовывоза другая - это бесплатный дополнительный охват на карте приложения для тех, кто идёт мимо за утренним кофе или блюдами, которые физически не доезжают в термосумке, и лёгкий способ разгрузить курьеров в пиковые часы.</li>
+                </ul>
+            </section>
+
+            <!-- Таблица для GEO / AEO и быстрого сканирования -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Три инструмента из дайджеста: где деньги и где подвох</h2>
+                <div class="bg-paper border border-bone rounded-[16px] overflow-x-auto shadow-relume-subtle my-4">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr class="bg-cream/60">
+                                <th>Инструмент</th>
+                                <th>Что даёт бизнесу</th>
+                                <th>Как внедрять без слива</th>
+                                <th>Главный подвох</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">ИИ-хостес</td>
+                                <td>Приём 100% звонков в пиковые часы и ночью, автозапись в SmartReserve / RestoPlace</td>
+                                <td>Ставить в режим «второго пилота» (10-15 сек) и настроить перевод банкетов на менеджера</td>
+                                <td>Без жёстких правил посадки и стоп-листов по залу ИИ может посадить гостей не туда</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Самовывоз</td>
+                                <td>Ниже комиссия Яндекса, вторая точка на карте и частичная разгрузка доставки в пики</td>
+                                <td>Выносить в самовывоз кофе, завтраки и хрупкие блюда, не ждать от него основного оборота</td>
+                                <td>Заказывают редко (люди приходят в приложение за доставкой), а ожидание в зале убивает рейтинг</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Контент меню + КБЖУ</td>
+                                <td>Рост конверсии в корзину и буст карточки в алгоритмах агрегатора</td>
+                                <td>Живые фото без стоков, чёткие теги, вес, аллергены, острота и КБЖУ</td>
+                                <td>Красивое фото, не совпадающее с реальной порцией на вынос, сразу генерирует единицы в отзывах</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Чек-лист для владельца или маркетолога ресторана</h2>
+                <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle space-y-4">
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">1</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Посмотрите статистику пропущенных звонков за последний месяц</strong>
+                            <span class="text-[14px]">Особенно в пятницу-воскресенье вечером и в нерабочие утренние часы. Умножьте число пропущенных на средний чек стола - сразу увидите бюджет, который лежит на полу.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">2</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Проведите ревизию карточки в агрегаторе как «холодный гость»</strong>
+                            <span class="text-[14px]">Откройте своё меню с телефона: везде ли есть реальные фото, понятен ли вес, заполнены ли КБЖУ и теги? Это бесплатная точка роста конверсии, которая не требует докидывать денег в рекламу.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">3</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Сведите заказы из зала, агрегаторов и своей доставки в общую аналитику</strong>
+                            <span class="text-[14px]">Нельзя оптимизировать только клики на сайте, пока 40% заказов уходит через звонки и самовывоз. Считайте общий CPO и возвратность по всей воронке (iiko + CRM + реклама).</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pt-4 border-t border-bone">
+                <p class="text-[15px] text-ink font-medium mb-2">Вывод без розовых единорогов:</p>
+                <p>
+                    Побеждает не тот ресторан, который залил больше всех бюджета в рекламу, а тот, кто не проливает уже купленный интерес на входе. Закрытые ночные звонки через ИИ-хостес, упакованное меню и самовывоз дают самые дешёвые деньги в кассу, потому что работают с уже тёплым спросом.
+                </p>
+            </section>
+
+        </article>
+
+        <!-- Ссылка на обсуждение / Контакт -->
+        <aside class="mt-14 bg-paper border border-bone rounded-[16px] p-6 sm:p-8 shadow-relume-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+                <div class="text-[18px] font-medium text-ink mb-1">Нужно навести порядок в воронке HoReCa или внедрить AI-бота?</div>
+                <p class="text-[14px] text-fog">Напишите мне в Telegram - разберём потери на звонках, доставке и пересоберём аналитику от рекламы до кассы.</p>
+            </div>
+            <a href="https://t.me/kopasovskiy" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-electric-iris text-paper font-medium text-[15px] px-6 py-3 rounded-[8px] shadow-relume-subtle hover:opacity-90 transition-opacity">
+                Написать в Telegram
+            </a>
+        </aside>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer class="w-full border-t border-bone mt-auto relative z-20">
+        <div class="max-w-[1200px] mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-[14px] text-fog">© 2026 Никита Копасов. CMO &amp; MarTech Expert.</div>
+            <div class="flex gap-6">
+                <a href="https://vk.com/kopasovnikita" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+                <a href="https://t.me/kopasovskiy" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
