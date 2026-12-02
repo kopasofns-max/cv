@@ -195,6 +195,9 @@ function renderStrategy(strategy, isDemo = false) {
     const funnelText = make("p");
     funnelText.append(make("strong", "", "Связка"), document.createTextNode(channel.funnel));
     funnel.append(funnelText, make("p", "channel-test", `Первый тест: ${channel.firstTest}`));
+    if (/(яндекс\s*бизнес|яндекс\s*карт|2гис|геосервис)/i.test(`${channel.name} ${channel.firstTest}`) && !/0\s*₽|бесплатн/i.test(`${channel.budgetShare || ""} ${channel.name}`)) {
+      funnel.append(make("p", "channel-caveat", "Примечание по тарифам: стоимость и минимальный период (часто от 3 месяцев) зависят от города и ниши. Уточните актуальную цену и возможность оплаты 1 месяца у менеджеров или в поддержке сервиса."));
+    }
     row.append(name, audienceInfo, funnel);
     channelList.append(row);
   });
