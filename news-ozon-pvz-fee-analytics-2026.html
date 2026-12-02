@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ozon перенёс введение платы для ПВЗ с 1 декабря на 1 апреля 2027. Разбираю на кейсе e-commerce, почему нельзя считать маркетплейс чёрным ящиком без сквозного P&L.">
+    <title>Перенос сборов ПВЗ Ozon на 2027: разбор P&amp;L - Никита Копасов</title>
+    <link rel="canonical" href="https://kopasofns-max.github.io/cv/news-ozon-pvz-fee-analytics-2026.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'electric-iris': '#6248ff',
+                        'soft-lilac': '#b8adf5',
+                        'iris-mist': '#e0daff',
+                        'ink': '#161616',
+                        'iron': '#4d4d4c',
+                        'fog': '#686868',
+                        'bone': '#e4e2df',
+                        'cream': '#f1f0ee',
+                        'paper': '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    boxShadow: {
+                        'relume-subtle': '0px 1px 3px 0px rgba(0, 0, 0, 0.08), 0px 1px 2px 0px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-feature-settings: "ss01" on, "cv11" on;
+            background-color: theme('colors.cream');
+            color: theme('colors.ink');
+            -webkit-font-smoothing: antialiased;
+        }
+        .gradient-text {
+            background: linear-gradient(100deg, rgb(255, 116, 72), rgb(255, 72, 72) 42%, rgb(98, 72, 255) 85%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .article-body p {
+            margin-bottom: 1.25rem;
+        }
+        .article-body p:last-child {
+            margin-bottom: 0;
+        }
+        .data-table th, .data-table td {
+            padding: 12px 16px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #e4e2df;
+        }
+        .data-table th {
+            color: #686868;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .data-table td {
+            color: #161616;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+        .data-table tr:last-child td {
+            border-bottom: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Ozon отложил сборы с ПВЗ на весну 2027: почему маркетплейс нельзя оставлять «чёрным ящиком» в аналитике",
+      "description": "Разбор переноса ежемесячных сборов Ozon с владельцев ПВЗ на 1 апреля 2027 года и практика объединения Ozon Seller API, Яндекс Директа, Авито и amoCRM в единый P&L-дашборд.",
+      "datePublished": "2026-12-02T11:30:00+03:00",
+      "dateModified": "2026-12-02T11:30:00+03:00",
+      "author": {
+        "@type": "Person",
+        "name": "Никита Копасов",
+        "url": "https://kopasofns-max.github.io/cv/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Никита Копасов"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kopasofns-max.github.io/cv/news-ozon-pvz-fee-analytics-2026.html"
+      }
+    }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- Навигация -->
+    <nav class="w-full max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between relative z-50">
+        <a href="index.html" class="flex items-center gap-2 min-h-[44px] hover:opacity-70 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Никита Копасов: на главную">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2L20.6603 7V17L12 22L3.33975 17V7L12 2Z" stroke="#161616" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-[16px] font-medium tracking-tight">Никита Копасов</span>
+        </a>
+        <a href="breakdowns.html" class="text-[16px] font-medium text-ink hover:text-electric-iris transition-colors min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Назад ко всем разборам">
+            <span class="hidden sm:inline">← Все разборы</span>
+            <span class="sm:hidden" aria-hidden="true">←</span>
+        </a>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="w-full max-w-[820px] mx-auto px-6 pt-10 pb-24 relative z-10">
+
+        <!-- Заголовок и метаданные -->
+        <header class="mb-10">
+            <div class="flex flex-wrap items-center gap-3 mb-5 text-[13px] text-fog">
+                <span class="px-2.5 py-1 rounded-md bg-paper border border-bone text-ink font-medium">E-commerce &amp; Аналитика</span>
+                <time datetime="2026-12-02">2 декабря 2026</time>
+                <span>•</span>
+                <span>~5 мин чтения</span>
+            </div>
+            <h1 class="text-[32px] sm:text-[44px] font-medium leading-[1.14] tracking-[-0.03em] text-ink mb-6">
+                Ozon перенёс сборы с ПВЗ на апрель 2027: <span class="gradient-text">почему нельзя жить только на маркетплейсе без сквозного P&amp;L</span>
+            </h1>
+            <p class="text-[18px] sm:text-[20px] font-normal leading-[1.55] text-fog">
+                В последний момент перед 1 декабря Ozon отложил введение ежемесячной платы для владельцев пунктов выдачи до 1 апреля 2027 года. Разбираюсь, почему сама механика таких «ручных рубильников» на площадках должна заставить селлеров и маркетологов срочно считать чистую экономику каналов.
+            </p>
+        </header>
+
+        <!-- Answer Box для GEO / AEO и быстрого чтения -->
+        <section aria-label="Главное за 30 секунд" class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle mb-12">
+            <div class="flex items-center gap-2 mb-3">
+                <span class="text-[12px] font-semibold uppercase tracking-[0.1em] text-electric-iris">Выжимка (Answer Box)</span>
+            </div>
+            <p class="text-[15px] text-ink leading-[1.6] font-medium mb-3">
+                1 декабря 2026 года Ozon отложил введение ежемесячного агентского сбора с владельцев ПВЗ на четыре месяца - новая дата запуска назначена на 1 апреля 2027 года.
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5 text-[14px] text-fog leading-[1.6]">
+                <li><strong class="text-ink font-medium">Льготный период:</strong> до 31 марта 2027 года для всех партнёрских ПВЗ действует 100%-я скидка на услугу (фактические списания равны нулю).</li>
+                <li><strong class="text-ink font-medium">Тарифная сетка после запуска:</strong> 1 ₽/мес для точек до 1 года, 125 ₽ (13-24 мес), 275 ₽ (25-36 мес) и 550 ₽ (от 37 мес), но не более 1% от вознаграждения ПВЗ.</li>
+                <li><strong class="text-ink font-medium">Пересмотр оферты:</strong> планировавшееся ранее дальнейшее повышение тарифов на лето 2027 года площадка из текста оферты убрала.</li>
+            </ul>
+        </section>
+
+        <!-- Тело разбора -->
+        <article class="space-y-10 text-[16px] text-fog leading-[1.7] article-body">
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Что произошло 1 декабря</h2>
+                <p>
+                    По сути, сами ставки сбора с ПВЗ выглядят символически - от 1 до 550 рублей в месяц с потолком в 1% от дохода точки. Но показательно не число рублей, а сама манера игры.
+                </p>
+                <p>
+                    Сначала в оферту вносят новые обязательные платежи под требования законодательства, потом в последний день перед стартом их переносят с 1 декабря на 1 апреля 2027 года, попутно вычёркивая летнее повышение тарифов.
+                </p>
+                <p>
+                    И так на маркетплейсах происходит постоянно: сегодня перенесли сборы с ПВЗ, вчера поменяли условия логистики FBO, завтра на рынок заходит обсуждение НДС 22% на зарубежные посылки с 2027 года или очередная волна удорожания хранения и продвижения за клик/заказ.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Мой взгляд: почему маркетплейс как «чёрный ящик» ломает бизнес</h2>
+                <p>
+                    Когда у вас на Ozon или Wildberries крутятся миллионные обороты, очень легко попасть в иллюзию: «Заказы идут, на складе что-то отгружается, зачем нам заморачиваться со своим сайтом, Директом и сквозной аналитикой?».
+                </p>
+                <p>
+                    Недавно я разбирал ровно такую картину в проекте с дорогими электровелосипедами с чеком до 690 000 ₽ (<a href="case-analytics-5k-medved.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">подробнее в кейсе сквозной аналитики за 14 дней на Python</a>). До старта работы Ozon жил там как классический «чёрный ящик»: миллионные обороты, возвраты, кризисы со складами FBO, экстренный вывоз остатков и переход в FBS - всё это существовало отдельно от маркетингового P&amp;L.
+                </p>
+                <p>
+                    Параллельно в Директе и на Авито крутилась реклама на сайт, менеджеры что-то двигали в amoCRM, а реальной маржи по каналам не видел никто.
+                </p>
+                <p>
+                    Когда за две недели я свёл 5 API в один дашборд (amoCRM, Яндекс Директ, Метрика, Ozon Seller API и Авито API), всплыло сразу три неудобные вещи:
+                </p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong class="text-ink font-medium">Оборот маркетплейса нельзя мазать на хлеб:</strong> пока вы не вычли отмены, возвраты, логистику и скачки комиссий в разрезе недель и не сравнили реальные отгрузки с оплатами, вы не видите чистую прибыль.</li>
+                    <li><strong class="text-ink font-medium">Дешёвые мелочи размывают чек дорогих товаров:</strong> если на Ozon вместе с техникой за 500 000 ₽ продаются комплектующие за 2 000 ₽, средняя экономика по кабинету врёт. Пришлось программно разделить заказы по порогу чека (свыше 300 000 ₽ как байки, остальное как запчасти), чтобы не галлюцинировать на цифрах.</li>
+                    <li><strong class="text-ink font-medium">События на площадке ломают прогнозы, если их не оцифровать:</strong> любой сбой на складах Ozon FBO или повышение цен на 5-10% мгновенно отражается на продажах. Пока вы не ведёте Журнал событий как внешний вектор X, ни одна модель не отличит падение спроса от логистического затыка.</li>
+                </ul>
+            </section>
+
+            <!-- Сравнительная таблица (GEO/AEO и наглядность) -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Только маркетплейс vs Диверсифицированная воронка</h2>
+                <div class="bg-paper border border-bone rounded-[16px] overflow-x-auto shadow-relume-subtle my-4">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr class="bg-cream/60">
+                                <th>Критерий</th>
+                                <th>Ставка только на Ozon / WB</th>
+                                <th>Свой сайт + Директ / Авито + Маркетплейс в одном дашборде</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Зависимость от оферты</td>
+                                <td>Любое изменение тарифов, логистики или правил ПВЗ бьёт по марже без альтернативы</td>
+                                <td>При росте комиссии маркетплейса часть бюджета и ассортимента перекидывается в свой трафик</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">База клиентов</td>
+                                <td>Клиент принадлежит площадке, повторно касаться напрямую нельзя</td>
+                                <td>Сделка с <code class="font-mono text-[13px]">ClientID</code> падает в amoCRM без потерь (<a href="case-medved-site.html" class="text-electric-iris underline underline-offset-4">кейс роста CR сайта в 3,1 раза</a>)</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Прозрачность денег</td>
+                                <td>Виден «грязный» оборот в кабинете селлера отдельно от рекламы</td>
+                                <td>Единый P&amp;L по API: чистая выручка с учётом возвратов, CPO и ROAS по каждому каналу</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Что делать прямо сейчас до 1 апреля 2027 года</h2>
+                <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle space-y-4">
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">1</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Вытащите Ozon из отдельной вкладки браузера в общую аналитику</strong>
+                            <span class="text-[14px]">Подключите Ozon Seller API к вашей CRM или даже простой таблице/дашборду на Python. Вы должны видеть чистую выручку после возвратов, комиссий и логистики на одном экране с Директом и Авито.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">2</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Разделите товарную матрицу по марже и чеку</strong>
+                            <span class="text-[14px]">Не смешивайте в одном отчёте локомотивный дорогой товар и дешёвые аксессуары. Иначе средняя температура по больнице скроет убыточную категорию на FBS/FBO.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">3</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Качайте параллельный прямой канал, пока на рынке передышка</strong>
+                            <span class="text-[14px]">Почистите площадки в Директе от мобильного мусора (<a href="case-medved-direct.html" class="text-electric-iris underline underline-offset-4">как я снизил слив в РСЯ с 85% до менее 10%</a>), докрутите конверсию лендинга и забирайте контакты в свою CRM. Когда весной правила снова подкрутят, у вас будет подушка безопасности.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pt-4 border-t border-bone">
+                <p class="text-[15px] text-ink font-medium mb-2">Вывод без розовых единорогов:</p>
+                <p>
+                    Перенос сборов с ПВЗ на апрель 2027 года это не отмена давления на экономику e-commerce, а короткая пауза. Выигрывают не те селлеры, кто радуется отсрочке на 4 месяца, а те, кто за это время оцифрует свой P&amp;L по API и выстроит прямой трафик, не зависящий от утреннего настроения оферты.
+                </p>
+            </section>
+
+        </article>
+
+        <!-- Ссылка на обсуждение / Контакт -->
+        <aside class="mt-14 bg-paper border border-bone rounded-[16px] p-6 sm:p-8 shadow-relume-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+                <div class="text-[18px] font-medium text-ink mb-1">Нужно свести Ozon, Директ и CRM в один понятный дашборд?</div>
+                <p class="text-[14px] text-fog">Напишите мне в Telegram - покажу архитектуру на Python, которая собирается за 1-2 недели без ценника новой Лады Азимут у крупных интеграторов.</p>
+            </div>
+            <a href="https://t.me/kopasovskiy" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-electric-iris text-paper font-medium text-[15px] px-6 py-3 rounded-[8px] shadow-relume-subtle hover:opacity-90 transition-opacity">
+                Написать в Telegram
+            </a>
+        </aside>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer class="w-full border-t border-bone mt-auto relative z-20">
+        <div class="max-w-[1200px] mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-[14px] text-fog">© 2026 Никита Копасов. CMO &amp; MarTech Expert.</div>
+            <div class="flex gap-6">
+                <a href="https://vk.com/kopasovnikita" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+                <a href="https://t.me/kopasovskiy" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
