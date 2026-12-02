@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+Disallow: /worker/
+
+User-agent: Yandex
+Allow: /
+Disallow: /worker/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /worker/
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Host: https://kopasov.pro
+Sitemap: https://kopasov.pro/sitemap.xml

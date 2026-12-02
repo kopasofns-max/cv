@@ -5,7 +5,7 @@ workers_dev = true
 preview_urls = false
 
 [vars]
-ALLOWED_ORIGIN = "https://kopasofns-max.github.io"
+ALLOWED_ORIGIN = "https://kopasov.pro,https://www.kopasov.pro,https://kopasofns-max.github.io"
 GEMINI_MODEL = "gemini-3.6-flash"
 
 [[ratelimits]]

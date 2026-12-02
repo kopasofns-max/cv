@@ -1,0 +1,31 @@
+# Никита Копасов (Nikita Kopasov) - CMO, MarTech & Generalist
+
+> Личный сайт, портфолио кейсов, интерактивный AI-сервис маркетинговых стратегий и экспертные разборы Никиты Копасова.
+> Специализация: сквозная аналитика на Python и API (amoCRM, Яндекс Директ, Авито, Ozon, Метрика), performance-маркетинг (Яндекс Директ, VK Ads), CRM-автоворонки, вайбкодинг прикладных AI-инструментов и комплексное управление маркетингом (CMO).
+
+## Основные разделы и сервисы
+- [Главная страница и портфолио](https://kopasov.pro/): Опыт, стек, направления и ключевые проекты.
+- [Индивидуальная маркетинговая стратегия за 10 минут](https://kopasov.pro/strategy.html): Бесплатный интерактивный AI-сервис на базе современных языковых моделей, раскладывающий бизнес на 7 практических блоков (аудитория, офферы, связки каналов, креативы, юнит-экономика и план на 30 дней).
+- [Экспертные разборы и аналитика новостей](https://kopasov.pro/breakdowns.html): Прикладной анализ изменений в рекламе, маркетплейсах, HoReCa и AI-поиске.
+
+## Направления кейсов
+- [Сквозная аналитика, AI-менеджеры и вайбкодинг](https://kopasov.pro/category-analytics.html)
+- [Digital-marketing и Performance](https://kopasov.pro/category-digital.html)
+- [Комплексный маркетинг и стратегия](https://kopasov.pro/category-strategy.html)
+- [CRM и автоворонки](https://kopasov.pro/category-crm.html)
+- [Создание сайтов и UX/UI](https://kopasov.pro/category-web.html)
+- [Создание ИИ-контента](https://kopasov.pro/category-ai.html)
+
+## Ключевые кейсы
+- [Сквозная аналитика на Python с прогнозом SARIMAX и Gemini AI](https://kopasov.pro/case-analytics-5k-medved.html): Объединение amoCRM, Яндекс Директа, Метрики, Ozon и Авито за 7 дней для брендов электровелосипедов с чеками 80-690 тыс. ₽.
+- [AI-агент во ВКонтакте для продаж и комьюнити-менеджмента](https://kopasov.pro/case-vk-ai-bot.html): Автономный бот на Python, VK LongPoll и каскаде Gemini с живой синхронизацией каталога 5kwt.ru и памятью диалогов.
+- [Avito Banner Safe-Zone Studio на Gemini Canvas](https://kopasov.pro/case-avito-banner-studio.html): Веб-редактор на HTML5 Canvas и Gemini AI с защитой безопасной зоны (4:3 против 1:1) для массового найма на Авито.
+- [Снижение CPO доставки еды в Яндекс Директе на 18%](https://kopasov.pro/case-cpo-delivery.html): Интеграция с iiko, чистка 250+ кластеров минус-слов, товарная галерея и выход в положительный ROMI впервые за 14 месяцев.
+- [Продвижение сети «Руки Вверх! Бар» в 15 городах](https://kopasov.pro/case-rvbar.html): Масштабирование собственной доставки с 1% до 15% выручки за 8 месяцев.
+- [Оптимизация Яндекс Директа для премиальных электровелосипедов](https://kopasov.pro/case-medved-direct.html) и [Редизайн сайта](https://kopasov.pro/case-medved-site.html).
+- [Аутстафф в Яндекс Директе](https://kopasov.pro/case-outstaff-direct.html) и [+5 000 подписчиков ВК по 35 ₽](https://kopasov.pro/case-5kw-subscribers.html).
+
+## Контакты
+- Telegram: https://t.me/kopasovskiy
+- ВКонтакте: https://vk.com/kopasovnikita
+- Сайт: https://kopasov.pro/
