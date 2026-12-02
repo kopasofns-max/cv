@@ -145,7 +145,9 @@ function renderStrategy(strategy, isDemo = false) {
       appendList(group, items, "");
       card.append(group);
     });
-    card.append(make("p", "audience-message", segment.message));
+    const msgBox = make("div", "audience-message");
+    msgBox.append(make("small", "", "Причина зайти (ключевой оффер)"), document.createTextNode(segment.message));
+    card.append(msgBox);
     audienceGrid.append(card);
   });
   audience.append(audienceGrid);
@@ -221,7 +223,7 @@ function renderStrategy(strategy, isDemo = false) {
   const economics = addBlock("07", "Экономика и контроль", "Какие цифры собирать и когда остановиться, если гипотеза не подтверждается.");
   const economicsGrid = make("div", "economics-grid");
   const formulas = make("div");
-  formulas.append(make("p", "subhead", "Формулы"));
+  formulas.append(make("p", "subhead", "Расчёты и формулы"));
   const formulaList = make("div", "formula-list");
   (strategy.economics.metrics || []).forEach((metric) => {
     const row = make("div", "formula-row");
@@ -241,7 +243,10 @@ function renderStrategy(strategy, isDemo = false) {
   economics.append(stops);
   const questions = make("div");
   questions.style.marginTop = "36px";
-  questions.append(make("p", "subhead", "Вопросы, которые закроют пробелы"));
+  questions.append(
+    make("p", "subhead", "Что уточнить у собственника и команды перед запуском"),
+    make("p", "questions-note", "Ответы на эти вопросы от владельца бизнеса превратят черновик в точный медиаплан с реальными цифрами.")
+  );
   appendList(questions, strategy.openQuestions, "questions-list");
   economics.append(questions);
 

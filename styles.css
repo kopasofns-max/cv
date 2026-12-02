@@ -173,13 +173,15 @@ h1 { font-size: clamp(48px, 6vw, 76px); line-height: 1.05; letter-spacing: -.045
 .metric-row strong { font-weight: 500; }
 .metric-row span { color: var(--fog); }
 .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.audience-card { padding: 22px; border: 1px solid var(--bone); border-radius: 12px; background: var(--cream); }
+.audience-card { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--bone); border-radius: 12px; background: var(--cream); }
 .audience-card h4 { min-height: 54px; font-size: 19px; line-height: 1.4; letter-spacing: -.02em; }
 .audience-group { margin-top: 18px; }
+.audience-group:last-of-type { margin-bottom: 20px; }
 .audience-group strong { display: block; margin-bottom: 7px; color: var(--iron); font-size: 10px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
 .audience-group ul { padding-left: 16px; color: var(--fog); font-size: 12px; }
 .audience-group li + li { margin-top: 5px; }
-.audience-message { margin-top: 20px; padding: 13px; border: 1px solid var(--bone); border-radius: 8px; background: var(--paper); font-size: 12px; }
+.audience-message { margin-top: auto; padding: 13px; border: 1px solid var(--bone); border-radius: 8px; background: var(--paper); font-size: 12.5px; line-height: 1.45; }
+.audience-message small { display: block; margin-bottom: 4px; color: var(--electric-iris); font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .positioning-lead { max-width: 900px; font-size: clamp(22px, 3vw, 30px); font-weight: 500; line-height: 1.45; letter-spacing: -.025em; }
 .positioning-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; }
 .offers-list { margin-top: 28px; }
@@ -211,7 +213,8 @@ h1 { font-size: clamp(48px, 6vw, 76px); line-height: 1.05; letter-spacing: -.045
 .formula-list { border-top: 1px solid var(--bone); }
 .formula-row { padding-block: 15px; border-bottom: 1px solid var(--bone); }
 .formula-row strong { display: block; font-size: 13px; font-weight: 500; }
-.formula-row span { display: block; margin-top: 5px; color: var(--fog); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+.formula-row span { display: block; margin-top: 5px; color: var(--fog); font-size: 13px; line-height: 1.5; }
+.questions-note { margin: 6px 0 12px; color: var(--fog); font-size: 13px; }
 .questions-list { counter-reset: questions; list-style: none; }
 .questions-list li { counter-increment: questions; display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding-block: 11px; border-bottom: 1px solid var(--bone); font-size: 13px; }
 .questions-list li::before { content: counter(questions, decimal-leading-zero); color: var(--electric-iris); font-size: 11px; }
