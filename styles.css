@@ -145,8 +145,10 @@ h1 { font-size: clamp(48px, 6vw, 76px); line-height: 1.05; letter-spacing: -.045
 .result-summary { max-width: 790px; margin-top: 18px; color: var(--fog); font-size: 17px; }
 .demo-badge { padding: 7px 12px; border: 1px solid var(--bone); border-radius: 320px; background: var(--acid-lemon); font-size: 10px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; box-shadow: var(--shadow-subtle); }
 .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.assumptions-panel { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; margin-top: 32px; padding: 22px 24px; border: 1px solid var(--soft-lilac); border-radius: 12px; background: var(--iris-mist); }
+.assumptions-panel { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; margin-top: 32px; padding: 22px 24px; border: 1px solid var(--soft-lilac); border-radius: 12px; background: var(--iris-mist); }
+.assumptions-head { display: grid; gap: 6px; align-content: start; }
 .assumptions-panel strong { font-size: 17px; font-weight: 500; }
+.assumptions-head span { font-size: 12px; line-height: 1.45; color: var(--iron); }
 .assumptions-panel ul { padding-left: 18px; font-size: 13px; }
 .assumptions-panel li + li { margin-top: 5px; }
 .report { margin-top: 40px; }
@@ -182,6 +184,7 @@ h1 { font-size: clamp(48px, 6vw, 76px); line-height: 1.05; letter-spacing: -.045
 .positioning-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; }
 .offers-list { margin-top: 28px; }
 .offer-row { display: grid; grid-template-columns: .65fr 1.4fr 1fr; gap: 24px; padding-block: 18px; border-top: 1px solid var(--bone); font-size: 13px; }
+.offer-row-head { border-top: 0; padding-block: 0 10px; color: var(--fog); font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
 .offer-row strong { font-weight: 500; }
 .offer-row span { color: var(--fog); }
 .channel-row { display: grid; grid-template-columns: 150px 1.2fr 1.2fr; gap: 24px; padding-block: 22px; border-bottom: 1px solid var(--bone); }
@@ -285,6 +288,7 @@ h1 { font-size: clamp(48px, 6vw, 76px); line-height: 1.05; letter-spacing: -.045
   .report-block-body { margin: 24px 0 0; }
   .focus-grid, .positioning-grid, .economics-grid { grid-template-columns: 1fr; gap: 28px; }
   .metric-row, .offer-row, .channel-row { grid-template-columns: 1fr; gap: 10px; }
+  .offer-row-head { display: none; }
   .channel-row > div:first-child { grid-column: auto; }
   .channel-row h4 { margin-bottom: 6px; }
   .plan-grid { grid-template-columns: 1fr; }

@@ -127,7 +127,7 @@ function renderStrategy(strategy, isDemo = false) {
   focusMain.append(metrics);
   const focusSide = make("div");
   const metricBox = make("div", "focus-metric");
-  metricBox.append(make("small", "", "Главная метрика"), make("strong", "", strategy.focus.primaryMetric));
+  metricBox.append(make("small", "", "Главный KPI стратегии"), make("strong", "", strategy.focus.primaryMetric));
   focusSide.append(metricBox, make("p", "subhead", "Ограничения"));
   focusSide.querySelector(".subhead").style.marginTop = "24px";
   appendList(focusSide, strategy.focus.guardrails);
@@ -150,17 +150,20 @@ function renderStrategy(strategy, isDemo = false) {
   });
   audience.append(audienceGrid);
 
-  const positioning = addBlock("03", "Позиционирование и офферы", "Что обещаем, чем это отличается от альтернатив и какие доказательства ещё нужно собрать.");
+  const positioning = addBlock("03", "Позиционирование и офферы", "Что обещаем клиенту, за счёт чего отличаемся и какие аргументы снимают барьер первой покупки.");
   positioning.append(make("p", "positioning-lead", strategy.positioning.promise));
   const positioningGrid = make("div", "positioning-grid");
   const difference = make("div");
   difference.append(make("p", "subhead", "Отличие"), make("p", "", strategy.positioning.differentiation));
   const proof = make("div");
-  proof.append(make("p", "subhead", "Что нужно доказать"));
+  proof.append(make("p", "subhead", "Аргументы доверия (что показать гостю)"));
   appendList(proof, strategy.positioning.proofNeeded);
   positioningGrid.append(difference, proof);
   positioning.append(positioningGrid);
   const offers = make("div", "offers-list");
+  const offersHead = make("div", "offer-row offer-row-head");
+  offersHead.append(make("div", "", "Сегмент"), make("div", "", "Оффер (что предлагаем)"), make("div", "", "Точка входа (куда ведём трафик)"));
+  offers.append(offersHead);
   (strategy.positioning.offers || []).forEach((offer) => {
     const row = make("div", "offer-row");
     const content = make("div");
