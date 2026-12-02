@@ -178,6 +178,7 @@ function renderStrategy(strategy, isDemo = false) {
   (strategy.channels || []).forEach((channel) => {
     const row = make("article", "channel-row");
     const name = make("div");
+    if (channel.budgetShare) name.append(make("span", "channel-budget", channel.budgetShare));
     name.append(make("h4", "", channel.name), make("p", "channel-reason", channel.why));
     const audienceInfo = make("div");
     const audienceText = make("p");
@@ -456,22 +457,47 @@ form.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key === "Enter") form.requestSubmit();
 });
 
-byId("example-button").addEventListener("click", () => {
-  const example = {
-    business: "Кофейня «Север» в Волгограде, работает два года рядом с офисным кварталом. Продаём кофе, завтраки и десерты. Основные гости — сотрудники соседних офисов и жители района. Есть предзаказ через сообщения сообщества.",
+const PRESETS = {
+  coffee: {
+    business: "Кофейня «Север» в Волгограде, работает два года рядом с офисным кварталом. Продаём кофе, завтраки и десерты. Основные гости: сотрудники соседних офисов и жители района. Есть предзаказ через сообщения сообщества.",
     offer: "Средний чек 420 ₽, маржинальность около 65%",
     geography: "Волгоград, радиус пешей доступности",
     goal: "Увеличить выручку и число заказов по будням до 12:00",
     budget: "60 000 ₽ на первый месяц, включая тесты",
     current: "Ведём VK и обновляем геосервисы. Рекламу в Директе не запускали. Выручку по каналам пока не разделяем.",
     website: ""
-  };
-  Object.entries(example).forEach(([name, value]) => { byId(name).value = value; });
-  byId("business-count").textContent = `${example.business.length} / 1800`;
-  setError("business", "");
-  setError("goal", "");
-  showFormMessage("");
-  byId("business").focus();
+  },
+  ecom: {
+    business: "Интернет-магазин городских электровелосипедов и наборов для электрификации. Свой сайт на Tilda, склад в Москве, доставка ТК по всей России. Есть рассрочка и тест-драйв в шоуруме.",
+    offer: "Средний чек 115 000 ₽, валовая маржа около 28%",
+    geography: "Москва и города-миллионники РФ",
+    goal: "Получать от 35 оплаченных заказов в месяц с контролируемым CAC",
+    budget: "220 000 ₽ в месяц на рекламу",
+    current: "Крутили РСЯ в Яндекс Директе, много дешёвых кликов и мало заявок в amoCRM. Есть активное сообщество ВК.",
+    website: ""
+  },
+  b2b: {
+    business: "Аутстаффинг-компания: предоставляем линейный персонал (грузчики, комплектовщики, клининг) на склады, производства и в ритейл. Работаем с юрлицами по договору с НДС.",
+    offer: "Средний контракт от 180 000 ₽/мес, маржа ~22%",
+    geography: "Москва, МО и регионы ЦФО",
+    goal: "Привлекать 15-20 целевых B2B-заявок от начальников складов и HRD в месяц",
+    budget: "150 000 ₽ в месяц",
+    current: "Работает сарафан и холодный обзвон. Пробовали Поиск в Директе, но заявки путаются с соискателями.",
+    website: ""
+  }
+};
+
+document.querySelectorAll(".preset-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const example = PRESETS[btn.dataset.preset];
+    if (!example) return;
+    Object.entries(example).forEach(([name, value]) => { byId(name).value = value; });
+    byId("business-count").textContent = `${example.business.length} / 1800`;
+    setError("business", "");
+    setError("goal", "");
+    showFormMessage("");
+    byId("business").focus();
+  });
 });
 
 byId("demo-button").addEventListener("click", () => {
@@ -487,7 +513,7 @@ function strategyToMarkdown(s) {
   lines.push("", "## 03. Позиционирование и офферы", "", s.positioning.promise, "", s.positioning.differentiation, "", "### Доказательства", ...(s.positioning.proofNeeded || []).map((x) => `- ${x}`), "", "### Офферы");
   (s.positioning.offers || []).forEach((x) => lines.push(`- **${x.segment}:** ${x.offer}. Посадочная: ${x.landing}`));
   lines.push("", "## 04. Каналы и связки");
-  (s.channels || []).forEach((x) => lines.push("", `### ${x.name}`, `- Почему: ${x.why}`, `- Аудитория: ${x.audience}`, `- Оффер: ${x.offer}`, `- Связка: ${x.funnel}`, `- Первый тест: ${x.firstTest}`));
+  (s.channels || []).forEach((x) => lines.push("", `### ${x.name}`, ...(x.budgetShare ? [`- Приоритет и бюджет: ${x.budgetShare}`] : []), `- Почему: ${x.why}`, `- Аудитория: ${x.audience}`, `- Оффер: ${x.offer}`, `- Связка: ${x.funnel}`, `- Первый тест: ${x.firstTest}`));
   lines.push("", "## 05. Креативы");
   (s.creatives || []).forEach((x) => lines.push("", `### ${x.channel}: ${x.hook}`, x.text, `**CTA:** ${x.cta}`));
   lines.push("", "## 06. План на 30 дней");

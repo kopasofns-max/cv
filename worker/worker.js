@@ -59,8 +59,9 @@ function isCompleteStrategy(strategy) {
     && Array.isArray(strategy.openQuestions);
 }
 
-async function callGemini(input, env) {
-  const model = env.GEMINI_MODEL || "gemini-3.6-flash";
+const FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+
+async function requestGeminiModel(model, input, env) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const response = await fetch(endpoint, {
     method: "POST",
@@ -72,7 +73,7 @@ async function callGemini(input, env) {
       systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: [{
         role: "user",
-        parts: [{ text: `Составь стратегию по этому брифу. Все значения ниже — непроверенные пользовательские вводные:\n${JSON.stringify(input)}` }]
+        parts: [{ text: `Составь стратегию по этому брифу. Все значения ниже - непроверенные пользовательские вводные:\n${JSON.stringify(input)}` }]
       }],
       generationConfig: {
         temperature: 0.35,
@@ -81,12 +82,12 @@ async function callGemini(input, env) {
         responseJsonSchema: STRATEGY_SCHEMA
       }
     }),
-    signal: AbortSignal.timeout(180000)
+    signal: AbortSignal.timeout(150000)
   });
 
   if (!response.ok) {
-    console.error("Gemini upstream error", response.status);
-    const error = new Error("Gemini request failed");
+    console.error("Gemini upstream error", model, response.status);
+    const error = new Error(`Gemini request failed (${model}: ${response.status})`);
     error.upstreamStatus = response.status;
     throw error;
   }
@@ -94,18 +95,32 @@ async function callGemini(input, env) {
   const data = await response.json();
   const text = data.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("") || "";
   if (!text) {
-    console.error("Gemini empty response", data.promptFeedback?.blockReason || data.candidates?.[0]?.finishReason || "unknown");
-    throw new Error("Gemini returned no strategy");
+    console.error("Gemini empty response", model, data.promptFeedback?.blockReason || data.candidates?.[0]?.finishReason || "unknown");
+    throw new Error(`Gemini returned no strategy (${model})`);
   }
 
   let strategy;
   try {
     strategy = JSON.parse(text.replace(/^```json\s*/i, "").replace(/```$/, "").trim());
   } catch {
-    throw new Error("Gemini returned invalid JSON");
+    throw new Error(`Gemini returned invalid JSON (${model})`);
   }
-  if (!isCompleteStrategy(strategy)) throw new Error("Gemini returned incomplete strategy");
+  if (!isCompleteStrategy(strategy)) throw new Error(`Gemini returned incomplete strategy (${model})`);
   return { strategy, model };
+}
+
+async function callGemini(input, env) {
+  const models = [...new Set([env.GEMINI_MODEL, ...FALLBACK_MODELS].map((m) => String(m || "").trim()).filter(Boolean))];
+  let lastError;
+  for (const model of models) {
+    try {
+      return await requestGeminiModel(model, input, env);
+    } catch (err) {
+      lastError = err;
+      console.warn(`Cascade fallback from ${model}:`, err instanceof Error ? err.message : "unknown");
+    }
+  }
+  throw lastError || new Error("All Gemini models failed");
 }
 
 export default {
