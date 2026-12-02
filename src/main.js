@@ -1,5 +1,3 @@
-import { demoStrategy } from "./demo.js";
-
 const byId = (id) => document.getElementById(id);
 const form = byId("strategy-form");
 const submitButton = byId("submit-button");
@@ -9,7 +7,6 @@ const result = byId("result");
 const report = byId("report");
 const resultTitle = byId("result-title");
 const resultSummary = byId("result-summary");
-const demoBadge = byId("demo-badge");
 const toast = byId("toast");
 const workerUrl = String(window.STRATEGY_CONFIG?.workerUrl || "").trim().replace(/\/$/, "");
 const CACHE_KEY = "kopasov_strategy_cache_v1";
@@ -102,12 +99,13 @@ function addBlock(number, title, description) {
   return body;
 }
 
-function renderStrategy(strategy, isDemo = false) {
+function renderStrategy(strategy) {
   currentStrategy = strategy;
   report.replaceChildren();
   resultTitle.textContent = strategy.strategyTitle;
   resultSummary.textContent = strategy.summary;
-  demoBadge.hidden = !isDemo;
+  const badge = byId("demo-badge");
+  if (badge) badge.hidden = true;
 
   const assumptionsList = byId("assumptions-list");
   assumptionsList.replaceChildren();
@@ -509,13 +507,6 @@ document.querySelectorAll(".preset-btn").forEach((btn) => {
     showFormMessage("");
     byId("business").focus();
   });
-});
-
-byId("demo-button").addEventListener("click", () => {
-  if (requestController) requestController.abort();
-  setLoading(false);
-  showFormMessage("");
-  renderStrategy(structuredClone(demoStrategy), true);
 });
 
 function strategyToMarkdown(s) {

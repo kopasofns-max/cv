@@ -273,6 +273,8 @@ h1 { font-size: clamp(48px, 6vw, 76px); line-height: 1.05; letter-spacing: -.045
   .section-heading { margin-bottom: 28px; }
   .section-heading > p:last-child { font-size: 14px; }
   .strategy-form { padding: 20px; border-radius: 12px; }
+  .restore-banner { flex-direction: column; align-items: stretch; gap: 10px; }
+  .preset-label { flex-basis: 100%; margin-right: 0; margin-bottom: 2px; }
   .form-grid { grid-template-columns: 1fr; }
   .field-full { grid-column: auto; }
   .form-actions { flex-direction: column; align-items: stretch; }

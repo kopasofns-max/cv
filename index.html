@@ -278,7 +278,7 @@
         </div>
 
         <!-- Контейнер карточек: горизонтальный скролл на мобильном, абсолютное позиционирование на десктопе -->
-        <div class="flex flex-row lg:block w-full overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-6 pt-6 pb-8 hide-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0">
+        <div class="flex flex-row lg:block w-[calc(100%+48px)] lg:w-full overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-6 pt-6 pb-8 hide-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0">
             
             <!-- Карточка 1 (Достижения) -->
             <div class="flex relative lg:absolute lg:top-4 lg:left-4 xl:left-0 lg:-rotate-2 bg-paper border border-bone rounded-[16px] p-5 shadow-relume-md w-[260px] h-[160px] flex-col justify-center gap-3 z-0 shrink-0 snap-center">
@@ -716,18 +716,18 @@
             Обсудим ваш проект?
         </h2>
         
-        <div class="gradient-border-wrap p-[2px] rounded-[320px] w-full max-w-[640px] shadow-relume-md scroll-reveal">
-            <form action="https://t.me/kopasovskiy" method="get" target="_blank" class="bg-paper rounded-[320px] flex items-center p-1 w-full relative">
+        <div class="gradient-border-wrap p-[2px] rounded-[18px] sm:rounded-[320px] w-full max-w-[640px] shadow-relume-md scroll-reveal">
+            <form action="https://t.me/kopasovskiy" method="get" target="_blank" class="bg-paper rounded-[16px] sm:rounded-[320px] flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-0 p-1.5 sm:p-1 w-full relative">
                 <input 
                     id="contact-email"
                     name="text"
                     type="email" 
                     placeholder="Введите ваш email для связи..." 
                     aria-label="Ваш email для связи"
-                    class="flex-grow min-w-0 bg-transparent text-ink text-[16px] placeholder:text-fog font-normal pl-5 pr-4 py-3 outline-none rounded-l-[320px]"
+                    class="w-full sm:flex-grow min-w-0 bg-transparent text-ink text-[16px] placeholder:text-fog font-normal px-4 sm:pl-5 sm:pr-4 py-3 outline-none rounded-[12px] sm:rounded-l-[320px]"
                     required
                 >
-                <button type="submit" class="shrink-0 bg-electric-iris text-paper font-medium text-[16px] px-6 py-3 rounded-[8px] shadow-relume-subtle transition-all duration-200 hover:bg-iris-mist hover:text-ink">
+                <button type="submit" class="w-full sm:w-auto shrink-0 bg-electric-iris text-paper font-medium text-[16px] px-6 py-3 rounded-[12px] sm:rounded-[320px] shadow-relume-subtle transition-all duration-200 hover:bg-iris-mist hover:text-ink">
                     Написать
                 </button>
             </form>
@@ -887,20 +887,36 @@
             });
         });
 
-        // Анимация при скролле
-        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        // Анимация при скролле (с защитой от зависания при якорном переходе)
+        const revealEl = (el) => {
+            el.classList.add('animate-fade-in-up');
+        };
+        const observerOptions = { threshold: 0.01, rootMargin: "0px 0px 80px 0px" };
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-fade-in-up');
+                    revealEl(entry.target);
                     observer.unobserve(entry.target);
                 }
             });
         }, observerOptions);
         
+        const revealAllPassed = () => {
+            document.querySelectorAll('.scroll-reveal:not(.animate-fade-in-up)').forEach((el) => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= window.innerHeight + 60) {
+                    revealEl(el);
+                    observer.unobserve(el);
+                }
+            });
+        };
+
         document.querySelectorAll('.scroll-reveal').forEach((el) => { 
             observer.observe(el); 
         });
+        window.addEventListener('hashchange', () => setTimeout(revealAllPassed, 120));
+        window.addEventListener('scroll', revealAllPassed, { passive: true });
+        revealAllPassed();
     </script>
 </body>
 </html>
