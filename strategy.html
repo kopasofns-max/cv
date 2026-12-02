@@ -123,6 +123,16 @@
         </div>
         <div class="brief-layout">
           <form id="strategy-form" class="strategy-form" novalidate>
+            <div class="restore-banner" id="restore-banner" hidden>
+              <div class="restore-banner-text">
+                <strong>Есть сохранённая стратегия</strong>
+                <span id="restore-banner-title"></span>
+              </div>
+              <div class="restore-banner-actions">
+                <button class="button button-secondary" id="restore-button" type="button">Восстановить</button>
+                <button class="button button-quiet" id="discard-cache-button" type="button">Скрыть</button>
+              </div>
+            </div>
             <div class="field field-full">
               <label for="business">Что за бизнес и что вы продаёте? <span>обязательно</span></label>
               <textarea id="business" name="business" rows="5" required minlength="30" maxlength="1800" placeholder="Например: кофейня в Волгограде. Продаём кофе, завтраки и десерты. Основные гости: сотрудники соседних офисов и жители района."></textarea>
@@ -161,7 +171,7 @@
               <button class="button button-secondary" id="example-button" type="button">Заполнить пример</button>
               <button class="button button-quiet" id="demo-button" type="button">Демо-результат</button>
             </div>
-            <p class="form-disclosure">Не вводите персональные данные и коммерческие секреты. Запрос обрабатывается через Gemini. Стратегия не сохраняется в сервисе и исчезнет после обновления страницы.</p>
+            <p class="form-disclosure">Не вводите персональные данные и коммерческие секреты. Запрос обрабатывается через Gemini. Последний сгенерированный отчёт сохраняется локально в вашем браузере.</p>
             <div class="form-message" id="form-message" role="alert" hidden></div>
           </form>
           <aside class="brief-aside">
@@ -187,9 +197,9 @@
     <section class="loading-section" id="loading" aria-live="polite" hidden>
       <div class="page-shell loading-inner">
         <div class="loader-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-        <p class="eyebrow">Gemini работает</p>
-        <h2>Собираем стратегию из вводных</h2>
-        <p>Обычно это занимает 1–3 минуты. Не закрывайте страницу.</p>
+        <p class="eyebrow" id="loading-step">Этап 1 из 6 · Gemini работает</p>
+        <h2 id="loading-title">Собираем стратегию из вводных</h2>
+        <p id="loading-subtitle">Обычно это занимает 1-3 минуты. Не закрывайте страницу.</p>
       </div>
     </section>
 

@@ -12,10 +12,45 @@ const resultSummary = byId("result-summary");
 const demoBadge = byId("demo-badge");
 const toast = byId("toast");
 const workerUrl = String(window.STRATEGY_CONFIG?.workerUrl || "").trim().replace(/\/$/, "");
+const CACHE_KEY = "kopasov_strategy_cache_v1";
+const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const LOADING_PHASES = [
+  {
+    step: "Этап 1 из 6 · Gemini работает",
+    title: "Собираем стратегию из вводных",
+    subtitle: "Анализируем нишу, экономику и ограничения бизнеса. Обычно генерация занимает 1-3 минуты."
+  },
+  {
+    step: "Этап 2 из 6 · Сегментация",
+    title: "Выделяем сегменты аудитории",
+    subtitle: "Раскладываем боли, триггеры покупки и барьеры, которые мешают клиенту оставить заявку."
+  },
+  {
+    step: "Этап 3 из 6 · Офферы",
+    title: "Формируем позиционирование",
+    subtitle: "Собираем отличия от конкурентов, офферы под каждый сегмент и список доказательств."
+  },
+  {
+    step: "Этап 4 из 6 · Трафик",
+    title: "Подбираем сплит каналов и связки",
+    subtitle: "Проектируем цепочки «аудитория - оффер - посадочная» и сценарии первого теста."
+  },
+  {
+    step: "Этап 5 из 6 · Контент и запуск",
+    title: "Готовим креативы и план на 30 дней",
+    subtitle: "Пишем стартовые заходы для рекламы и пошаговую дорожную карту на первый месяц."
+  },
+  {
+    step: "Этап 6 из 6 · Финальная проверка",
+    title: "Сводим юнит-экономику и стоп-правила",
+    subtitle: "Проверяем формулы, ключевые метрики и пороги, при которых тест нужно останавливать."
+  }
+];
 
 let currentStrategy = null;
 let toastTimer;
 let requestController;
+let loadingTimers = [];
 
 const glowCursor = byId("glow-cursor");
 if (glowCursor && window.matchMedia("(hover: hover)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -234,6 +269,46 @@ function showFormMessage(message) {
   formMessage.hidden = !message;
 }
 
+function stopLoadingPhases() {
+  loadingTimers.forEach((timer) => window.clearTimeout(timer));
+  loadingTimers = [];
+}
+
+function applyLoadingPhase(phase, animate = true) {
+  const stepEl = byId("loading-step");
+  const titleEl = byId("loading-title");
+  const subtitleEl = byId("loading-subtitle");
+  if (!stepEl || !titleEl || !subtitleEl) return;
+  if (!animate) {
+    stepEl.textContent = phase.step;
+    titleEl.textContent = phase.title;
+    subtitleEl.textContent = phase.subtitle;
+    return;
+  }
+  titleEl.classList.add("loading-fade");
+  subtitleEl.classList.add("loading-fade");
+  const swapTimer = window.setTimeout(() => {
+    stepEl.textContent = phase.step;
+    titleEl.textContent = phase.title;
+    subtitleEl.textContent = phase.subtitle;
+    titleEl.classList.remove("loading-fade");
+    subtitleEl.classList.remove("loading-fade");
+  }, 350);
+  loadingTimers.push(swapTimer);
+}
+
+function startLoadingPhases() {
+  stopLoadingPhases();
+  applyLoadingPhase(LOADING_PHASES[0], false);
+  const delays = [15000, 35000, 55000, 75000, 95000];
+  delays.forEach((delay, idx) => {
+    const phase = LOADING_PHASES[idx + 1];
+    if (!phase) return;
+    const timer = window.setTimeout(() => applyLoadingPhase(phase, true), delay);
+    loadingTimers.push(timer);
+  });
+}
+
 function setLoading(active) {
   submitButton.disabled = active;
   submitButton.querySelector("span").textContent = active ? "Генерируем…" : "Собрать стратегию";
@@ -241,7 +316,10 @@ function setLoading(active) {
   if (active) {
     result.hidden = true;
     showFormMessage("");
+    startLoadingPhases();
     loading.scrollIntoView({ behavior: "smooth", block: "center" });
+  } else {
+    stopLoadingPhases();
   }
 }
 
@@ -275,6 +353,71 @@ async function requestStrategy(payload) {
   }
 }
 
+function saveStrategyCache(strategy) {
+  try {
+    window.localStorage.setItem(CACHE_KEY, JSON.stringify({ strategy, savedAt: Date.now() }));
+  } catch {
+    // Игнорируем ошибку квоты или приватного режима
+  }
+}
+
+function loadStrategyCache() {
+  try {
+    const raw = window.localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed?.strategy?.strategyTitle || !parsed.savedAt || Date.now() - parsed.savedAt > CACHE_TTL_MS) {
+      window.localStorage.removeItem(CACHE_KEY);
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function clearStrategyCache() {
+  try {
+    window.localStorage.removeItem(CACHE_KEY);
+  } catch {
+    // Игнорируем ошибку доступа к localStorage
+  }
+}
+
+function initRestoreBanner() {
+  const banner = byId("restore-banner");
+  const titleEl = byId("restore-banner-title");
+  const restoreBtn = byId("restore-button");
+  const discardBtn = byId("discard-cache-button");
+  if (!banner || !titleEl || !restoreBtn || !discardBtn) return;
+
+  const cached = loadStrategyCache();
+  if (!cached) {
+    banner.hidden = true;
+    return;
+  }
+
+  const savedDate = new Date(cached.savedAt).toLocaleString("ru-RU", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+  titleEl.textContent = `«${cached.strategy.strategyTitle}» (${savedDate})`;
+  banner.hidden = false;
+
+  restoreBtn.addEventListener("click", () => {
+    renderStrategy(cached.strategy, false);
+    banner.hidden = true;
+    showToast("Восстановили сохранённую стратегию");
+  });
+
+  discardBtn.addEventListener("click", () => {
+    clearStrategyCache();
+    banner.hidden = true;
+  });
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!validateForm()) return;
@@ -285,6 +428,9 @@ form.addEventListener("submit", async (event) => {
   setLoading(true);
   try {
     const strategy = await requestStrategy(getPayload());
+    saveStrategyCache(strategy);
+    const banner = byId("restore-banner");
+    if (banner) banner.hidden = true;
     renderStrategy(strategy, false);
   } catch (error) {
     const message = error.name === "AbortError"
@@ -410,3 +556,5 @@ byId("reset-button").addEventListener("click", () => {
   form.scrollIntoView({ behavior: "smooth", block: "start" });
   window.setTimeout(() => byId("business").focus({ preventScroll: true }), 350);
 });
+
+initRestoreBanner();
