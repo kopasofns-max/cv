@@ -244,8 +244,8 @@ function renderStrategy(strategy, isDemo = false) {
   const questions = make("div");
   questions.style.marginTop = "36px";
   questions.append(
-    make("p", "subhead", "Что уточнить у собственника и команды перед запуском"),
-    make("p", "questions-note", "Ответы на эти вопросы от владельца бизнеса превратят черновик в точный медиаплан с реальными цифрами.")
+    make("p", "subhead", "Что нужно уточнить перед запуском"),
+    make("p", "questions-note", "Ответы на эти вопросы превратят черновик в точный медиаплан с реальными цифрами.")
   );
   appendList(questions, strategy.openQuestions, "questions-list");
   economics.append(questions);
