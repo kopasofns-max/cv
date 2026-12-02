@@ -17,7 +17,7 @@
 - [Создание ИИ-контента](https://kopasov.pro/category-ai.html)
 
 ## Ключевые кейсы
-- [Сквозная аналитика на Python с прогнозом SARIMAX и Gemini AI](https://kopasov.pro/case-analytics-5k-medved.html): Объединение amoCRM, Яндекс Директа, Метрики, Ozon и Авито за 7 дней для брендов электровелосипедов с чеками 80-690 тыс. ₽.
+- [Сквозная аналитика на Python с прогнозом SARIMAX и Gemini AI](https://kopasov.pro/case-analytics-5k-medved.html): Объединение amoCRM, Яндекс Директа, Метрики, Ozon и Авито за 14 дней для брендов электровелосипедов с чеками 80-690 тыс. ₽.
 - [AI-агент во ВКонтакте для продаж и комьюнити-менеджмента](https://kopasov.pro/case-vk-ai-bot.html): Автономный бот на Python, VK LongPoll и каскаде Gemini с живой синхронизацией каталога 5kwt.ru и памятью диалогов.
 - [Avito Banner Safe-Zone Studio на Gemini Canvas](https://kopasov.pro/case-avito-banner-studio.html): Веб-редактор на HTML5 Canvas и Gemini AI с защитой безопасной зоны (4:3 против 1:1) для массового найма на Авито.
 - [Снижение CPO доставки еды в Яндекс Директе на 18%](https://kopasov.pro/case-cpo-delivery.html): Интеграция с iiko, чистка 250+ кластеров минус-слов, товарная галерея и выход в положительный ROMI впервые за 14 месяцев.

@@ -115,7 +115,7 @@
             <div class="flex flex-wrap gap-2.5 mt-6">
                 <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">E-commerce / Премиум</span>
                 <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Электровелосипеды</span>
-                <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Срок разработки: 7 дней</span>
+                <span class="bg-paper border border-bone text-iron px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Срок разработки: 14 дней</span>
                 <span class="bg-electric-iris text-paper px-3 py-1.5 rounded-[8px] text-[13px] font-medium">Внедрено в production</span>
             </div>
         </header>
@@ -133,7 +133,7 @@
         <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
             <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
                 <dt class="text-[14px] text-fog">Срок запуска системы</dt>
-                <dd class="text-[26px] font-medium text-ink mt-2">7 дней</dd>
+                <dd class="text-[26px] font-medium text-ink mt-2">14 дней</dd>
                 <dd class="text-[14px] text-electric-iris mt-2">От пустой идеи до боевого дашборда</dd>
             </div>
             <div class="bg-paper border border-bone rounded-[16px] p-5 shadow-relume-subtle">
@@ -320,45 +320,45 @@
 
             <!-- Раздел 6: Хронология проекта -->
             <section>
-                <h2 class="text-[26px] font-medium text-ink mb-4">Хронология: как развернуть Enterprise-уровень за 7 дней</h2>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Хронология: как развернуть Enterprise-уровень за 14 дней</h2>
                 <div class="case-content text-[16px] text-fog leading-[1.7]">
                     <div class="overflow-x-auto bg-paper border border-bone rounded-[16px] shadow-relume-subtle">
                         <table class="data-table w-full min-w-[700px] border-collapse">
                             <thead>
                                 <tr>
-                                    <th>День</th>
+                                    <th>Этап</th>
                                     <th>Фокус спринта</th>
                                     <th>Что было сделано</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>День 1 (14 ноя)</td>
+                                    <td>Дни 1–2</td>
                                     <td>Архитектура и коннекторы</td>
                                     <td>Изоляция репозитория <code>analytics-5k</code>, базовые API-коннекторы к amoCRM, Директу и Авито, безопасный обмен секретами.</td>
                                 </tr>
                                 <tr>
-                                    <td>День 2–3 (15–16 ноя)</td>
+                                    <td>Дни 3–5</td>
                                     <td>Метрика и ClientID</td>
                                     <td>Скрипт <code>tilda-client-id.js</code>, категоризация кампаний Директа по моделям (GT, Fold, M2), отладка верификации ClientID.</td>
                                 </tr>
                                 <tr>
-                                    <td>День 4 (17 ноя)</td>
+                                    <td>Дни 6–8</td>
                                     <td>Прогноз продаж</td>
                                     <td>Подключение SARIMAX и сезонного наивного прогноза с лагом 52 недели, тесты изоляции данных брендов.</td>
                                 </tr>
                                 <tr>
-                                    <td>День 5 (18 ноя)</td>
+                                    <td>Дни 9–10</td>
                                     <td>Интеграция Ozon</td>
                                     <td>Коннектор Ozon Seller API, бэкфилл 2025 года, порог 300k для велосипедов, исправление геолокации amoCRM над IP Метрики.</td>
                                 </tr>
                                 <tr>
-                                    <td>День 6 (19 ноя)</td>
+                                    <td>Дни 11–12</td>
                                     <td>Внедрение Gemini AI</td>
                                     <td>Каскад из 7 моделей Gemini, автоматический еженедельный тактический дайджест, интерактивный ввод плана с PIN-кодом.</td>
                                 </tr>
                                 <tr>
-                                    <td>День 7 (20–21 ноя)</td>
+                                    <td>Дни 13–14</td>
                                     <td>Полировка и деплой</td>
                                     <td>Расписание автосборки 3 раза в день, деплой сервиса на Render с парольной защитой, единая фильтрация и аудит данных.</td>
                                 </tr>
@@ -373,7 +373,7 @@
                 <h2 class="text-[26px] font-medium text-ink mb-4">Выводы и результаты</h2>
                 <div class="case-content text-[16px] text-fog leading-[1.7]">
                     <ul class="list-disc pl-5 space-y-2">
-                        <li><strong class="text-ink font-medium">Отсутствие готовой аналитики: не приговор:</strong> даже при полном хаосе в исходных данных (звонки без меток, формы без ClientID, изолированный Ozon) можно за неделю построить надежный фундамент.</li>
+                        <li><strong class="text-ink font-medium">Отсутствие готовой аналитики: не приговор:</strong> даже при полном хаосе в исходных данных (звонки без меток, формы без ClientID, изолированный Ozon) можно за 14 дней построить надежный фундамент.</li>
                         <li><strong class="text-ink font-medium">Костыли должны быть инженерными:</strong> скрипт для Tilda, эвристика Ozon и приоритет телефонных геокодеров решили проблемы качества данных, с которыми не справляются стандартные сервисы.</li>
                         <li><strong class="text-ink font-medium">ИИ как рабочий инструмент:</strong> Gemini в дашборде работает не как чат-бот для развлечения, а как дежурный аналитик, экономящий часы времени руководства каждую неделю.</li>
                     </ul>
@@ -381,7 +381,7 @@
                     <div class="mt-8 p-6 bg-ink text-paper rounded-[16px]">
                         <p class="font-medium text-[19px] mb-2">Главный вывод</p>
                         <p class="text-[16px] leading-[1.65]">
-                            Современный маркетолог-generalist не ждет, пока компания наймет отдел дата-инженеров и внедрит дорогой софт на полгода. Связка Python, понимания API, гибкого кода и ИИ позволяет развернуть боевую сквозную аналитику уровня крупного ритейла ровно за 7 дней.
+                            Современный маркетолог-generalist не ждет, пока компания наймет отдел дата-инженеров и внедрит дорогой софт на полгода. Связка Python, понимания API, гибкого кода и ИИ позволяет развернуть боевую сквозную аналитику уровня крупного ритейла за 14 дней.
                         </p>
                     </div>
                 </div>
