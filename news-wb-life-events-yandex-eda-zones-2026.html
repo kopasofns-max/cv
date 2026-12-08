@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RWB Медиа запустила таргетинг по жизненным событиям, а Яндекс Еда дала расписание зон доставки. Разбираю, как снижать CPO и управлять нагрузкой без слива бюджета.">
+    <title>Жизненные события в WB Медиа и зоны в Яндекс Еде - Никита Копасов</title>
+    <link rel="canonical" href="https://kopasov.pro/news-wb-life-events-yandex-eda-zones-2026.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'electric-iris': '#6248ff',
+                        'soft-lilac': '#b8adf5',
+                        'iris-mist': '#e0daff',
+                        'ink': '#161616',
+                        'iron': '#4d4d4c',
+                        'fog': '#686868',
+                        'bone': '#e4e2df',
+                        'cream': '#f1f0ee',
+                        'paper': '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    boxShadow: {
+                        'relume-subtle': '0px 1px 3px 0px rgba(0, 0, 0, 0.08), 0px 1px 2px 0px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-feature-settings: "ss01" on, "cv11" on;
+            background-color: theme('colors.cream');
+            color: theme('colors.ink');
+            -webkit-font-smoothing: antialiased;
+        }
+        .gradient-text {
+            background: linear-gradient(100deg, rgb(255, 116, 72), rgb(255, 72, 72) 42%, rgb(98, 72, 255) 85%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .article-body p {
+            margin-bottom: 1.25rem;
+        }
+        .article-body p:last-child {
+            margin-bottom: 0;
+        }
+        .data-table th, .data-table td {
+            padding: 12px 16px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #e4e2df;
+        }
+        .data-table th {
+            color: #686868;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .data-table td {
+            color: #161616;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+        .data-table tr:last-child td {
+            border-bottom: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Life Events в WB Медиа и расписание зон в Яндекс Еде: как управлять спросом до перегрева аукциона",
+      "description": "Разбор декабрьских обновлений 2026 года: таргетинг по жизненным событиям в рекламном кабинете WB Медиа и динамическое расписание зон доставки в Яндекс Еда Вендор.",
+      "datePublished": "2026-12-08T08:30:00+03:00",
+      "dateModified": "2026-12-08T08:30:00+03:00",
+      "author": {
+        "@type": "Person",
+        "name": "Никита Копасов",
+        "url": "https://kopasov.pro/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Никита Копасов"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kopasov.pro/news-wb-life-events-yandex-eda-zones-2026.html"
+      }
+    }
+    </script>
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Жизненные события в WB Медиа и зоны в Яндекс Еде - Никита Копасов">
+    <meta property="og:description" content="RWB Медиа запустила таргетинг по жизненным событиям, а Яндекс Еда дала расписание зон доставки. Разбираю, как снижать CPO и управлять нагрузкой без слива бюджета.">
+    <meta property="og:url" content="https://kopasov.pro/news-wb-life-events-yandex-eda-zones-2026.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="120x120" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:site_name" content="Никита Копасов">
+    <meta property="og:image" content="https://kopasov.pro/img/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://kopasov.pro/img/og-cover.jpg">
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114826965', 'ym');
+
+        ym(114826965, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114826965" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- Навигация -->
+    <nav class="w-full max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between relative z-50">
+        <a href="index.html" class="flex items-center gap-2 min-h-[44px] hover:opacity-70 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Никита Копасов: на главную">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2L20.6603 7V17L12 22L3.33975 17V7L12 2Z" stroke="#161616" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-[16px] font-medium tracking-tight">Никита Копасов</span>
+        </a>
+        <a href="breakdowns.html" class="text-[16px] font-medium text-ink hover:text-electric-iris transition-colors min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Назад ко всем разборам">
+            <span class="hidden sm:inline">← Все разборы</span>
+            <span class="sm:hidden" aria-hidden="true">←</span>
+        </a>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="w-full max-w-[820px] mx-auto px-6 pt-10 pb-24 relative z-10">
+
+        <!-- Заголовок и метаданные -->
+        <header class="mb-10">
+            <div class="flex flex-wrap items-center gap-3 mb-5 text-[13px] text-fog">
+                <span class="px-2.5 py-1 rounded-md bg-paper border border-bone text-ink font-medium">Performance &amp; E-com</span>
+                <time datetime="2026-12-08">8 декабря 2026</time>
+                <span>•</span>
+                <span>~5 мин чтения</span>
+            </div>
+            <h1 class="text-[32px] sm:text-[44px] font-medium leading-[1.14] tracking-[-0.03em] text-ink mb-6">
+                Life Events в WB Медиа и зоны доставки в Яндекс Еде: <span class="gradient-text">как не сжигать деньги в перегретых аукционах</span>
+            </h1>
+            <p class="text-[18px] sm:text-[20px] font-normal leading-[1.55] text-fog">
+                7 декабря на рынке вышли два вроде бы разных, но по смыслу одинаковых обновления: «WB Медиа» запустила таргетинг по жизненным событиям, а Яндекс Еда дала расписание зон собственной доставки. Разбираюсь, как оба инструмента помогают беречь маржу и управлять нагрузкой.
+            </p>
+        </header>
+
+        <!-- Answer Box для GEO / AEO и быстрого чтения -->
+        <section aria-label="Главное за 30 секунд" class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle mb-12">
+            <div class="flex items-center gap-2 mb-3">
+                <span class="text-[12px] font-semibold uppercase tracking-[0.1em] text-electric-iris">Выжимка (Answer Box)</span>
+            </div>
+            <p class="text-[15px] text-ink leading-[1.6] font-medium mb-3">
+                В начале декабря 2026 года две крупные площадки обновили инструменты точного управления спросом в e-commerce и HoReCa.
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5 text-[14px] text-fog leading-[1.6]">
+                <li><strong class="text-ink font-medium">Таргетинг Life Events в «WB Медиа»:</strong> на старте доступны 4 сегмента на базе предиктивной аналитики («Свадьба», «Переезд», «Путешествия», «Планирование ребёнка»). Они работают в форматах «Баннер», «Видео» и «Товарный баннер» и комбинируются с гео, полом, возрастом, покупательской способностью и размером одежды.</li>
+                <li><strong class="text-ink font-medium">Зачем это WB:</strong> перехватывать покупателя на этапе зарождения потребности, пока он не пошёл в перегретый поисковый аукцион маркетплейса.</li>
+                <li><strong class="text-ink font-medium">Расписание зон в Яндекс Еда Вендоре:</strong> рестораны теперь могут задавать разную геометрию своей доставки по будням и выходным, расширяя охват в спокойные часы и сжимая радиус в пики нагрузки.</li>
+            </ul>
+        </section>
+
+        <!-- Тело разбора -->
+        <article class="space-y-10 text-[16px] text-fog leading-[1.7] article-body">
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Что конкретно выкатили площадки</h2>
+                <p>
+                    Первая новость пришла из рекламного кабинета «WB Медиа». В разделе «Сегменты аудитории» появился подраздел «Интересы и жизненные события» (Life Events). На старте там 4 сценария: «Свадьба», «Переезд», «Путешествия» и «Планирование ребёнка».
+                </p>
+                <p>
+                    Фишка в том, что эти сегменты собираются не по одному случайному клику, а предиктивной моделью поведения внутри Wildberries. И главное - их можно смешивать с покупательской способностью (средний чек и траты за месяц), гео, возрастом и даже размером одежды или обуви.
+                </p>
+                <p>
+                    Вторая новость - из Яндекс Еда Вендора. Для заведений со своей доставкой добавили расписание геозон. В тихий вторник можно принимать заказы со всего района, а в пятницу вечером или праздники автоматически сузить радиус, чтобы кухня и курьеры не захлебнулись.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Мой взгляд: почему это одна история про экономику, а не просто новые кнопки</h2>
+                <p>
+                    Большинство специалистов до сих пор работают с трафиком по принципу «включил и молись». В товарке все толкаются локтями в одном и том же поиске маркетплейса за горячий запрос, выжигая маржу. А в ресторанах льют рекламу на весь город одинаково что в среду днём, что в субботу вечером.
+                </p>
+                <p>
+                    Оба обновления учат рынок одной простой вещи: <strong>дешевле управлять спросом и геометрией до перегрева, чем потом разгребать дорогой CPO и негатив</strong>.
+                </p>
+                <p>
+                    <strong>1. Про Life Events в WB Медиа.</strong> Если вы продаёте мебель, коробки для хранения, чемоданы или свадебный ассортимент, ждать, пока клиент пойдёт вбивать прямой запрос в поиск, дорого - там уже сидят десятки конкурентов с выкрученными ставками. Перехватить человека с фильтром по доходу на этапе подготовки к переезду или отпуску гораздо разумнее.
+                </p>
+                <p>
+                    Но тут есть ловушка. Форматы в WB Медиа охватные («Баннер», «Видео», «Товарный баннер»). Если запустить их без чёткой отсечки по среднему чеку аудитории и без понимания своей маржи, вы получите красивые показы вместо денег - точно так же, как улетают в трубу охваты на широких настройках в РСЯ без чистки и связи с заказами (<a href="case-medved-direct.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">как я разбирал на кейсе электробайков с чисткой 85% мусора</a>).
+                </p>
+                <p>
+                    <strong>2. Про расписание зон в Яндекс Еде.</strong> Когда я выстраивал доставку с нуля в сети «Руки ВВерх! Бар» в 15 городах (<a href="case-rvbar.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">кейс роста рентабельности с 1% до 15%</a>), мы сразу столкнулись с тем, что нагрузка кухни днём и ночью живёт по разным законам. Днём повара простаивают, а ночью и в выходные зашиваются. Поэтому мы строили «Смарт-график» и давали повышенный кэшбэк ×1,5 именно с 11:00 до 16:00, чтобы грузить кухню в пустые часы.
+                </p>
+                <p>
+                    А когда вы ограничиваете дальние убыточные гео в пик нагрузки, вы спасаете сразу две метрики: не везёте остывший заказ на другой конец района ради единицы в отзывах и удерживаете адекватный CPO (<a href="case-cpo-delivery.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">как в кейсе снижения CPO доставки на 18% и отсечения 40% лишнего трафика</a>).
+                </p>
+            </section>
+
+            <!-- Таблица для GEO / AEO -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Как использовать оба инструмента без слива бюджета</h2>
+                <div class="bg-paper border border-bone rounded-[16px] overflow-x-auto shadow-relume-subtle my-4">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr class="bg-cream/60">
+                                <th>Инструмент</th>
+                                <th>Какую боль закрывает</th>
+                                <th>Правильная связка</th>
+                                <th>Риск при кривой настройке</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Life Events в WB Медиа</td>
+                                <td>Снижение конкуренции с перегретым поиском на этапе зарождения спроса</td>
+                                <td>«Жизненное событие» + фильтр по среднему чеку за месяц + размер (для одежды)</td>
+                                <td>Слив бюджета в охватную медийку на неплатёжеспособную аудиторию</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Расписание зон в Яндекс Еде</td>
+                                <td>Разгрузка кухни в пики и добор заказов в провальные часы</td>
+                                <td>Широкая зона доставки в будни днём + сжатый ближний радиус в пятницу и выходные</td>
+                                <td>Потеря рейтинга заведения из-за задержек или потеря дневной выручки при узкой зоне 24/7</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Чек-лист на эту неделю</h2>
+                <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle space-y-4">
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">1</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Тестируйте Life Events на WB узко и с порогом по чеку</strong>
+                            <span class="text-[14px]">Если ваш продукт попадает в «Свадьбу», «Переезд», «Путешествия» или «Планирование ребёнка», выделите небольшой тестовый сплит в WB Медиа, но обязательно режьте аудиторию по покупательской способности.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">2</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Поднимите почасовую выгрузку заказов в iiko или CRM</strong>
+                            <span class="text-[14px]">Перед настройкой расписания зон в Яндекс Еда Вендоре посмотрите, в какие часы у вас реально падает скорость выдачи и растут отмены, а в какие кухня стоит пустая.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">3</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Считайте итог по чистой марже, а не по CTR баннера</strong>
+                            <span class="text-[14px]">Любой новый таргетинг окупается только тогда, когда прирост заказов перекрывает стоимость рекламы и не ломает сервис на исполнении.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pt-4 border-t border-bone">
+                <p class="text-[15px] text-ink font-medium mb-2">Вывод без розовых единорогов:</p>
+                <p>
+                    Побеждает не тот, кто первым нажал на новую галочку в рекламном кабинете, а тот, кто привязал эту галочку к своей реальной экономике. Предварительный перехват спроса на маркетплейсах и гибкое управление радиусом доставки по часам это рабочие рычаги для роста прибыли в 2027 году.
+                </p>
+            </section>
+
+            <section class="pt-6 border-t border-bone">
+                <h2 class="text-[20px] font-medium text-ink mb-4">Кейсы из практики по этой теме</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <a href="case-rvbar.html" class="block bg-paper border border-bone rounded-[12px] p-4 hover:border-electric-iris transition-colors shadow-relume-subtle">
+                        <div class="text-[12px] font-semibold uppercase tracking-[0.06em] text-electric-iris mb-1">HoReCa / Доставка</div>
+                        <div class="text-[15px] font-medium text-ink leading-[1.35]">«Руки ВВерх! Бар»: рост рентабельности доставки с 1% до 15%</div>
+                    </a>
+                    <a href="case-cpo-delivery.html" class="block bg-paper border border-bone rounded-[12px] p-4 hover:border-electric-iris transition-colors shadow-relume-subtle">
+                        <div class="text-[12px] font-semibold uppercase tracking-[0.06em] text-electric-iris mb-1">Performance</div>
+                        <div class="text-[15px] font-medium text-ink leading-[1.35]">Снижение CPO доставки еды на 18% и отсечение 40% лишнего трафика</div>
+                    </a>
+                    <a href="case-medved-direct.html" class="block bg-paper border border-bone rounded-[12px] p-4 hover:border-electric-iris transition-colors shadow-relume-subtle">
+                        <div class="text-[12px] font-semibold uppercase tracking-[0.06em] text-electric-iris mb-1">E-commerce</div>
+                        <div class="text-[15px] font-medium text-ink leading-[1.35]">Электробайки до 690 тыс. ₽: чистка 85% мусорного трафика в РСЯ</div>
+                    </a>
+                </div>
+            </section>
+
+        </article>
+
+        <!-- Ссылка на обсуждение / Контакт -->
+        <aside class="mt-14 bg-paper border border-bone rounded-[16px] p-6 sm:p-8 shadow-relume-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+                <div class="text-[18px] font-medium text-ink mb-1">Нужно навести порядок в юнит-экономике рекламы или доставки?</div>
+                <p class="text-[14px] text-fog">Напишите мне в Telegram - посмотрю ваши каналы, найду, где перегревается аукцион, и соберём систему без слива бюджета.</p>
+            </div>
+            <a href="https://t.me/kopasovskiy" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-electric-iris text-paper font-medium text-[15px] px-6 py-3 rounded-[8px] shadow-relume-subtle hover:opacity-90 transition-opacity">
+                Написать в Telegram
+            </a>
+        </aside>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer class="w-full border-t border-bone mt-auto relative z-20">
+        <div class="max-w-[1200px] mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-[14px] text-fog">© 2026 Никита Копасов. CMO &amp; MarTech Expert.</div>
+            <div class="flex gap-6">
+                <a href="https://vk.com/kopasovnikita" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+                <a href="https://t.me/kopasovskiy" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
