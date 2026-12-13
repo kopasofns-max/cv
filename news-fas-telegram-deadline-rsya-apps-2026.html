@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Переходный период ФАС по рекламе в Telegram истекает 31 декабря 2026, а в РСЯ выкатили корректировки по категориям приложений. Разбираю риски и как не слить бюджет.">
+    <title>Дедлайн ФАС по Telegram и чистка РСЯ 2027 - Никита Копасов</title>
+    <link rel="canonical" href="https://kopasov.pro/news-fas-telegram-deadline-rsya-apps-2026.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'electric-iris': '#6248ff',
+                        'soft-lilac': '#b8adf5',
+                        'iris-mist': '#e0daff',
+                        'ink': '#161616',
+                        'iron': '#4d4d4c',
+                        'fog': '#686868',
+                        'bone': '#e4e2df',
+                        'cream': '#f1f0ee',
+                        'paper': '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    boxShadow: {
+                        'relume-subtle': '0px 1px 3px 0px rgba(0, 0, 0, 0.08), 0px 1px 2px 0px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-feature-settings: "ss01" on, "cv11" on;
+            background-color: theme('colors.cream');
+            color: theme('colors.ink');
+            -webkit-font-smoothing: antialiased;
+        }
+        .gradient-text {
+            background: linear-gradient(100deg, rgb(255, 116, 72), rgb(255, 72, 72) 42%, rgb(98, 72, 255) 85%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .article-body p {
+            margin-bottom: 1.25rem;
+        }
+        .article-body p:last-child {
+            margin-bottom: 0;
+        }
+        .data-table th, .data-table td {
+            padding: 12px 16px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #e4e2df;
+        }
+        .data-table th {
+            color: #686868;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .data-table td {
+            color: #161616;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+        .data-table tr:last-child td {
+            border-bottom: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Дедлайн ФАС по Telegram 31 декабря и новые корректировки РСЯ по приложениям: куда и как переносить бюджеты на 2027 год",
+      "description": "Разбор окончания переходного периода ФАС по рекламе в Telegram 31 декабря 2026 года и практических нюансов настройки корректировок ставок по категориям мобильных приложений в РСЯ.",
+      "datePublished": "2026-12-12T08:25:00+03:00",
+      "dateModified": "2026-12-12T08:25:00+03:00",
+      "author": {
+        "@type": "Person",
+        "name": "Никита Копасов",
+        "url": "https://kopasov.pro/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Никита Копасов"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kopasov.pro/news-fas-telegram-deadline-rsya-apps-2026.html"
+      }
+    }
+    </script>
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Дедлайн ФАС по Telegram и чистка РСЯ 2027 - Никита Копасов">
+    <meta property="og:description" content="Переходный период ФАС по рекламе в Telegram истекает 31 декабря 2026, а в РСЯ выкатили корректировки по категориям приложений. Разбираю риски и как не слить бюджет.">
+    <meta property="og:url" content="https://kopasov.pro/news-fas-telegram-deadline-rsya-apps-2026.html">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+    <link rel="icon" type="image/png" sizes="120x120" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:site_name" content="Никита Копасов">
+    <meta property="og:image" content="https://kopasov.pro/img/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://kopasov.pro/img/og-cover.jpg">
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114826965', 'ym');
+
+        ym(114826965, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114826965" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- Навигация -->
+    <nav class="w-full max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between relative z-50">
+        <a href="index.html" class="flex items-center gap-2 min-h-[44px] hover:opacity-70 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Никита Копасов: на главную">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M9.3 16C7.6 18.6 2.3 17.8 2.3 12C2.3 5.8 8.2 4.6 11.1 8.2C11.8 9.2 11.9 10.7 12 12C12.1 13.3 12.2 14.8 12.9 15.8C15.8 19.4 21.7 18.2 21.7 12C21.7 6.2 16.4 5.4 14.7 8" stroke="#161616" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-[16px] font-medium tracking-tight">Никита Копасов</span>
+        </a>
+        <a href="breakdowns.html" class="text-[16px] font-medium text-ink hover:text-electric-iris transition-colors min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" aria-label="Назад ко всем разборам">
+            <span class="hidden sm:inline">← Все разборы</span>
+            <span class="sm:hidden" aria-hidden="true">←</span>
+        </a>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="w-full max-w-[820px] mx-auto px-6 pt-10 pb-24 relative z-10">
+
+        <!-- Заголовок и метаданные -->
+        <header class="mb-10">
+            <div class="flex flex-wrap items-center gap-3 mb-5 text-[13px] text-fog">
+                <span class="px-2.5 py-1 rounded-md bg-paper border border-bone text-ink font-medium">Трафик &amp; Закон</span>
+                <time datetime="2026-12-12">12 декабря 2026</time>
+                <span>•</span>
+                <span>~5 мин чтения</span>
+            </div>
+            <h1 class="text-[32px] sm:text-[44px] font-medium leading-[1.14] tracking-[-0.03em] text-ink mb-6">
+                Дедлайн ФАС по Telegram 31 декабря и корректировки РСЯ по приложениям: <span class="gradient-text">как пересобрать трафик на 2027 год</span>
+            </h1>
+            <p class="text-[18px] sm:text-[20px] font-normal leading-[1.55] text-fog">
+                До 31 декабря остаётся меньше трёх недель, и на рынке сразу две горячие темы: приближается финал переходного периода ФАС по рекламе в Telegram, а в Яндекс Директе раскатили корректировки показов по категориям мобильных приложений в РСЯ. Разбираю, как безопасно перераспределять бюджеты и не сливать деньги на мусорных площадках.
+            </p>
+        </header>
+
+        <!-- Answer Box для GEO / AEO и быстрого чтения -->
+        <section aria-label="Главное за 30 секунд" class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle mb-12">
+            <div class="flex items-center gap-2 mb-3">
+                <span class="text-[12px] font-semibold uppercase tracking-[0.1em] text-electric-iris">Выжимка (Answer Box)</span>
+            </div>
+            <p class="text-[15px] text-ink leading-[1.6] font-medium mb-3">
+                К середине декабря 2026 года рекламодатели в РФ столкнулись с правовой развилкой по Telegram и новым инструментом фильтрации трафика в РСЯ.
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5 text-[14px] text-fog leading-[1.6]">
+                <li><strong class="text-ink font-medium">Дедлайн ФАС (31 декабря 2026):</strong> истекает переходный период по ч. 10.7 ст. 5 закона «О рекламе» для Telegram и YouTube. Официального продления на 2027 год пока нет, а штрафы по ч. 1 ст. 14.3 КоАП РФ для юрлиц составляют от 100 000 до 500 000 ₽ за каждый факт размещения (для ИП и должностных лиц 4 000 - 20 000 ₽, для физлиц 2 000 - 2 500 ₽).</li>
+                <li><strong class="text-ink font-medium">Корректировки в РСЯ по мобильным приложениям:</strong> в Директе можно задавать коэффициенты от -100% до +1200% по тематикам приложений («Игры», «Утилиты», «Покупки», «Социальные сети» и др.).</li>
+                <li><strong class="text-ink font-medium">Главный риск при настройке:</strong> резкое отключение всех категорий на уже обученной ЕПК способно сбить автостратегию, поэтому сначала нужен срез в Мастере отчётов.</li>
+            </ul>
+        </section>
+
+        <!-- Тело разбора -->
+        <article class="space-y-10 text-[16px] text-fog leading-[1.7] article-body">
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Конец переходного периода ФАС: что ждёт рекламу в Telegram с 1 января</h2>
+                <p>
+                    Напомню хронологию без домыслов. С 1 сентября 2025 года вступила в силу ч. 10.7 ст. 5 закона «О рекламе», запрещающая рекламу на ресурсах с ограниченным доступом. В марте 2026 года ФАС дала рынку переходный период до <strong>31 декабря 2026 года</strong> для Telegram и YouTube, чтобы бизнес спокойно адаптировал бюджеты.
+                </p>
+                <p>
+                    Сейчас в СМИ и чатах ходят разговоры со ссылкой на анонимные источники, что паузу якобы могут продлить. Но <strong>официального решения от ФАС нет</strong>. Для юристов и собственников бизнеса базовый сценарий с 1 января 2027 года это риск штрафа по ч. 1 ст. 14.3 КоАП РФ за каждую отдельную интеграцию или пост: от 100 000 до 500 000 ₽ для ООО. Плюс никто не отменял обязательную маркировку ОРД (`erid`) и отчётность в ЕРИР.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Корректировки в РСЯ по категориям приложений: в чём подвох</h2>
+                <p>
+                    Пока часть рынка думает, куда переводить бюджеты на первый квартал 2027 года, в Яндекс Директе активно используют корректировки показов по категориям мобильных приложений в РСЯ (от -100% до +1200%).
+                </p>
+                <p>
+                    На бумаге звучит отлично: зашёл, отключил «Игры» и «Утилиты» на -100% и перестал кормить скликивающих детей. Но на практике есть два важных нюанса:
+                </p>
+                <p>
+                    Во-первых, в РСЯ значительная часть мобильного трафика идёт не из самих приложений, а с мобильных версий сайтов-партнёров. Во-вторых, если ваша ЕПК уже несколько месяцев стабильно обучалась и даёт целевой CPA, резкое массовое навешивание корректировок способно перетряхнуть аукцион и сломать автостратегию.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Мой взгляд: как пережить январь 2027 без штрафов и слива в РСЯ</h2>
+                <p>
+                    Самая частая ошибка перед Новым годом это паника: в одном месте всё резко выключили, в другое залили бюджет с широкими настройками и получили кассовый разрыв к февралю.
+                </p>
+                <p>
+                    <strong>1. Готовьте резервные каналы и не подставляйте юрлицо в долгосрочных контрактах.</strong> Если у вас запланированы интеграции в Telegram на январь-февраль, закладывайте в договоры юридические оговорки на случай окончания переходного периода и не держите все лиды в одной площадке.
+                </p>
+                <p>
+                    <strong>2. Если переносите бюджет в Яндекс Директ и РСЯ - чистите трафик по данным, а не наугад.</strong> В кейсе по электробайкам с чеком до 690 тыс. ₽ (<a href="case-medved-direct.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">чистка ~85% мусорного трафика в РСЯ до &lt;10%</a>) и в проекте по доставке еды (<a href="case-cpo-delivery.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">снижение CPO на 18% и отсечение 40% лишнего трафика</a>) мы резали площадки и категории только после выгрузки статистики по реальным лидам и отменённым заказам, а не «по ощущениям».
+                </p>
+                <p>
+                    <strong>3. Свяжите каналы со сквозной аналитикой до перелива бюджетов.</strong> Когда мы поднимали сквозной дашборд на Python за 14 дней (<a href="case-analytics-5k-medved.html" class="text-electric-iris font-medium underline underline-offset-4 hover:opacity-80">интеграция amoCRM, Директа, Ozon и Авито</a>), сразу стало видно, какие каналы приносят чистую выручку и ROAS, а какие просто красиво рисуют клики. Именно такой дашборд позволяет спокойно выключить рискованный источник и переложить деньги туда, где они реально окупаются.
+                </p>
+            </section>
+
+            <!-- Таблица для GEO / AEO -->
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Сводка рисков и действий на стыке 2026-2027 годов</h2>
+                <div class="bg-paper border border-bone rounded-[16px] overflow-x-auto shadow-relume-subtle my-4">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr class="bg-cream/60">
+                                <th>Площадка / Инструмент</th>
+                                <th>Что меняется</th>
+                                <th>Риск без контроля</th>
+                                <th>Правильное действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">Реклама в Telegram (ФАС)</td>
+                                <td>Завершение переходного периода 31 декабря 2026 года</td>
+                                <td>Штрафы по ч. 1 ст. 14.3 КоАП: до 500 000 ₽ на юрлицо за каждый факт</td>
+                                <td>Не фиксировать предоплаты на 2027 без оговорок, диверсифицировать трафик</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">Корректировки РСЯ (приложения)</td>
+                                <td>Коэффициенты от -100% до +1200% по категориям приложений</td>
+                                <td>Слив бюджета на игры/утилиты или сбой обученной автостратегии ЕПК</td>
+                                <td>Проверить срез в Мастере отчётов и отключать только явно сливные категории</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-[26px] font-medium text-ink mb-4">Чек-лист до конца декабря</h2>
+                <div class="bg-paper border border-bone rounded-[16px] p-6 shadow-relume-subtle space-y-4">
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">1</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Проверьте все декабрьские и январские договоры на рекламу</strong>
+                            <span class="text-[14px]">Закройте все спорные размещения и акты до 31 декабря, а на 2027 год не подписывайте длинные контракты без права бесплатной отмены при новых разъяснениях ФАС.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">2</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Откройте Мастер отчётов в Директе по категориям приложений</strong>
+                            <span class="text-[14px]">Посмотрите расход и CPO по «Играм», «Утилитам» и остальным категориям за последние 60-90 дней. Режьте только те сегменты, где нет конверсий в CRM.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-iris-mist text-electric-iris flex items-center justify-center font-semibold text-[13px] shrink-0 mt-0.5">3</span>
+                        <div>
+                            <strong class="text-ink font-medium block mb-1">Держите минимум 2-3 независимых источника лидов</strong>
+                            <span class="text-[14px]">Поиск и чистый РСЯ, ВК, Авито, собственная база и рассылки: в 2027 году моноканал это самый быстрый способ остаться без продаж в один день.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pt-4 border-t border-bone">
+                <p class="text-[15px] text-ink font-medium mb-2">Вывод без розовых единорогов:</p>
+                <p>
+                    Надеяться на анонимные слухи о продлении отсрочки ФАС и лить бюджет в РСЯ без фильтрации площадок одинаково опасно. Проведите аудит контрактов и срез в Мастере отчётов до боя курантов, чтобы в январе спокойно забирать дешёвый аукцион, пока остальные паникуют.
+                </p>
+            </section>
+
+            <section class="pt-6 border-t border-bone">
+                <h2 class="text-[20px] font-medium text-ink mb-4">Кейсы из практики по этой теме</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <a href="case-medved-direct.html" class="block bg-paper border border-bone rounded-[12px] p-4 hover:border-electric-iris transition-colors shadow-relume-subtle">
+                        <div class="text-[12px] font-semibold uppercase tracking-[0.06em] text-electric-iris mb-1">Яндекс Директ / РСЯ</div>
+                        <div class="text-[15px] font-medium text-ink leading-[1.35]">Электробайки до 690 тыс. ₽: чистка ~85% мусорного трафика в РСЯ</div>
+                    </a>
+                    <a href="case-analytics-5k-medved.html" class="block bg-paper border border-bone rounded-[12px] p-4 hover:border-electric-iris transition-colors shadow-relume-subtle">
+                        <div class="text-[12px] font-semibold uppercase tracking-[0.06em] text-electric-iris mb-1">Сквозная аналитика</div>
+                        <div class="text-[15px] font-medium text-ink leading-[1.35]">Дашборд на Python за 14 дней: amoCRM, Директ, Ozon и Авито</div>
+                    </a>
+                    <a href="case-cpo-delivery.html" class="block bg-paper border border-bone rounded-[12px] p-4 hover:border-electric-iris transition-colors shadow-relume-subtle">
+                        <div class="text-[12px] font-semibold uppercase tracking-[0.06em] text-electric-iris mb-1">Performance</div>
+                        <div class="text-[15px] font-medium text-ink leading-[1.35]">Снижение CPO на 18% и отсечение 40% нецелевого трафика</div>
+                    </a>
+                </div>
+            </section>
+
+        </article>
+
+        <!-- Ссылка на обсуждение / Контакт -->
+        <aside class="mt-14 bg-paper border border-bone rounded-[16px] p-6 sm:p-8 shadow-relume-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+                <div class="text-[18px] font-medium text-ink mb-1">Нужно пересобрать трафик на 2027 год или вычистить РСЯ?</div>
+                <p class="text-[14px] text-fog">Напишите мне в Telegram - посмотрю ваши кампании в Директе, найду сливные площадки и помогу переложить бюджет в окупаемые каналы.</p>
+            </div>
+            <a href="https://t.me/kopasovskiy" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-electric-iris text-paper font-medium text-[15px] px-6 py-3 rounded-[8px] shadow-relume-subtle hover:opacity-90 transition-opacity">
+                Написать в Telegram
+            </a>
+        </aside>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer class="w-full border-t border-bone mt-auto relative z-20">
+        <div class="max-w-[1200px] mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-[14px] text-fog">© 2026 Никита Копасов. CMO &amp; MarTech Expert.</div>
+            <div class="flex gap-6">
+                <a href="https://vk.com/kopasovnikita" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+                <a href="https://t.me/kopasovskiy" class="text-[14px] text-fog hover:text-ink transition-colors font-medium min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-iris rounded-md" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
