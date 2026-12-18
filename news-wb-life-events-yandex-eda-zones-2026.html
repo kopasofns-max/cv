@@ -11,39 +11,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'electric-iris': '#6248ff',
-                        'soft-lilac': '#b8adf5',
-                        'iris-mist': '#e0daff',
-                        'ink': '#161616',
-                        'iron': '#4d4d4c',
-                        'fog': '#686868',
-                        'bone': '#e4e2df',
-                        'cream': '#f1f0ee',
-                        'paper': '#ffffff',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-                    },
-                    boxShadow: {
-                        'relume-subtle': '0px 1px 3px 0px rgba(0, 0, 0, 0.08), 0px 1px 2px 0px rgba(0, 0, 0, 0.04)',
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="tailwind.css">
 
     <style>
         body {
             font-feature-settings: "ss01" on, "cv11" on;
-            background-color: theme('colors.cream');
-            color: theme('colors.ink');
+            background-color: #f1f0ee;
+            color: #161616;
             -webkit-font-smoothing: antialiased;
         }
         .gradient-text {
